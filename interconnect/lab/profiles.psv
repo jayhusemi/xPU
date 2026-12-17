@@ -1,0 +1,106 @@
+chapter|anchor_prefix|graph|work|ranks|size|rate|trunk|km|basis|scope
+1|arteris--flexnoc|Mesh|Incast|16|4KiB|32|||assumed|Example 256-bit path at 1 GHz. Move the receiving SRAM by changing the layout; FlexGen does not prescribe this mesh.
+1|arm--corelink|Switch|Read|8|256|16|||assumed|One control read through a shared packet switch. No resource-plane isolation or wormhole timing is assumed.
+1|openedges|Shared|Incast|4|64KiB|24|||assumed|One shared memory path under synchronized camera bursts. Compare against a switched fabric; ActiveQoS is not reproduced.
+1|baya|Tree|Broadcast|16|4KiB|32|||assumed|Scheduled weight distribution on a binary tree. Compare with source fan-out; neither model assumes hardware multicast.
+1|incore|Switch|Read|6|64|8|||assumed|Six requesters inspired by the test chip. Sweep bridge delay; the generated RTL is not public here.
+1|truechip|Shared|Copy|2|4KiB|8|||assumed|Uncached TileLink payload proxy. Sweep chunk credits to approximate an outstanding-transfer constraint.
+1|arteris--ncore|Switch|Read|16|64|32|||assumed|One line fetched through a proxy. Sweep hit versus miss service time using startup; no cache state machine.
+1|arm--neoverse|Mesh|Incast|64|64|32|||assumed|Eight by eight submesh with one hot home. Compare a balanced neighbor exchange at the same link width.
+1|starfive--starnoc-500|Shared|Read|4|64|38.4|||derived|256 bits × 1.2 GHz at one beat per cycle. This is a reference path, not the rate of the entire chip.
+1|starfive--starnoc-700|Mesh|Shuffle|36|256|64|||assumed|512-bit option at an assumed 1 GHz. Compare the ring topology and a 32 GB/s narrower path.
+1|signatureip|Ring|Read|8|64|32|||assumed|One producer-to-home handoff via a directed ring. Snoop and directory traffic are excluded.
+1|extoll|Split|Exchange|16|256|32|16||assumed|Two chiplet groups with a narrower bridge. Change trunk capacity to isolate the seam.
+1|infininode|Switch|Incast|8|4KiB|32|||assumed|Eight agents around a cache. Vary bytes after compression, not the physical link rate.
+1|synopsys|Switch|Exchange|4|1KiB|16|||assumed|Independent AXI destination paths. Contrast a permutation with a single-bank incast.
+1|nuclei|Split|Incast|6|128|8|4||assumed|Two groups behind a narrow arbitration point. FIFO replaces vendor scheduling.
+1|renesas|Switch|Incast|8|64KiB|32|||assumed|Concurrent camera and accelerator bursts at one memory target. No priority guarantee is modeled.
+1|socionext|Mesh|Copy|9|16KiB|16|||assumed|Three by three hypothetical layout. Sweep pipeline delay independently of width.
+1|andes|Switch|Read|5|4KiB|16|||assumed|One vector-engine read of a staged tile. The CPU clock is not used as the NoC clock.
+1|amd--versal|Direct|Copy|2|256|16|||specified|One PG313 1 GHz raw link. Set efficiency to 80% for the 64-byte write example or 94.12% for 256 bytes.
+1|axelera|Switch|Incast|5|64KiB|32|||assumed|Four cores and one shared SRAM target. No per-core rate is inferred from the chip aggregate.
+1|cambricon|Tree|Broadcast|4|4KiB|16|||assumed|Local cluster distribution after SRAM staging. Global memory traffic is outside this run.
+1|furiosaai|Shared|Copy|2|256|128|||assumed|One 128 B/cycle DMN at a hypothetical 1 GHz. Try 256 GB/s for a balanced pair.
+1|nvidia--hopper|Switch|Read|8|128|64|||assumed|Co-scheduled thread blocks accessing a peer; excludes occupancy and synchronization overhead beyond startup.
+1|tenstorrent|Dual|Copy|64|8KiB|32|||assumed|32-byte flits at a hypothetical 1 GHz. Shorter of two directed planes; XY order on both is a simplification.
+1|graphcore--gc200|Switch|Exchange|64|4KiB|32|||assumed|A single scheduled exchange on a subset of tiles. Neither the tile rate nor topology follows from 47 TB/s aggregate.
+1|preferred|Tree|Broadcast|8|4KiB|32|||assumed|Eight L2 blocks, staged software broadcast. No one-instruction global DRAM broadcast is implied.
+1|cerebras|Mesh|Exchange|64|128|4|||assumed|Small wafer patch, one 32-bit wavelet per cycle at an assumed 1 GHz. No per-color bandwidth multiplication.
+1|kalray|Torus|Shuffle|16|1KiB|1.6|||assumed|Symmetric half of a 3.2 GB/s duplex DMA budget used as a link proxy. Not a router specification.
+1|pulp|Mesh|Exchange|36|4KiB|80.64|||derived|512 bits × 1.26 GHz for one wide path. Square test mesh differs from the paper’s 8 × 4 implementation.
+1|rv-bosc|Mesh|Read|16|64|32|||assumed|256-bit data path at 1 GHz assumed. Explicit request and return, without full CHI coherence.
+1|mit--eyeriss|Mesh|Broadcast|16|1KiB|16|||assumed|Sixteen clusters mapped to a square proxy. Software replication is a baseline for hierarchical hardware multicast.
+1|tu-dresden|Mesh|Fanout|16|16|16|||assumed|128 useful bits per data packet at a hypothetical 1 GHz. Do not use the 192-bit envelope as useful payload.
+2|nvidia--dgx-2|Split|Shuffle|16|4MiB|150|1200||derived|Six 25 GB/s links per V100 and 48 across the boards in each direction. Two switching groups.
+2|nvidia--dgx-a100|Switch|Reduce|8|256MiB|300|||specified|Eight-way switched DGX configuration, one transmit budget per A100. Compare a single busy pair.
+2|nvidia--hgx|Switch|Reduce|8|256MiB|450|||derived|Half of 900 GB/s bidirectional per H100. Software ring without switch arithmetic.
+2|nvidia--gb200|Switch|Reduce|72|256MiB|900|||derived|Half of 1.8 TB/s per GPU. Switch planes pooled into an ideal crossbar; no cross-rack link.
+2|nvidia--vera|Switch|Shuffle|72|1MiB|1500|||derived|Use the 3.0 TB/s duplex case; change to 1,800 GB/s for the conflicting 3.6 TB/s launch case.
+2|amd--instinct-mi250|Direct|Copy|2|64MiB|200|||specified|Two dies within a module. Try 50 or 100 GB/s for external single or double links.
+2|amd--instinct-mi300|Direct|Fanout|8|8MiB|64|||specified|MI300X per peer, seven independent paths. Change to 72 GB/s for MI350X, or 45–48 for a sensitivity test.
+2|graphcore--ipu|Ring|Exchange|4|16MiB|15.625|||assumed|2 Tb/s duplex split symmetrically across eight machine links. One link per hop in a proxy stack.
+2|google--cloud-tpu|Torus|Exchange|256|4MiB|100|||derived|Four equal directions sharing 800 GB/s duplex. A 16 × 16 periodic grid with dimension-order routing.
+2|google--tpu7x|Torus3|Shuffle|64|1MiB|100|||derived|A 4 × 4 × 4 cube, half of 200 GB/s bidirectional per link. Optical reconfiguration is outside the cube.
+2|aws--ec2-trn2|Torus|Reduce|16|64MiB|137.438953472|||assumed|Within one instance: assume 1,024 GiB/s is duplex across four equal directions. No inter-instance budget added.
+2|aws--ec2-trn3|Split|Shuffle|144|256KiB|640|9216||derived|Gen2 rack-switch one-way budget and 72 × 128 GB/s between racks. Pooled trunk abstracts fixed peer matching.
+2|huawei--atlas|Split|Exchange|16|8MiB|392|392||derived|Half the quoted pair rate. Two groups of eight and a shared single-pair-equivalent trunk are hypothetical.
+2|moore|Switch|Copy|8|64MiB|120|||assumed|Illustrative symmetric split of 240 GB/s with unknown direction. Bridge and PCIe routing must be measured.
+2|intel--gaudi|Direct|Fanout|8|16MiB|75|||derived|Three 200 Gb/s local ports per peer. Separate external ports are excluded.
+2|broadcom--tomahawk|Switch|Incast|9|64|100|||derived|One 800G port per endpoint. Use a 250 ns switch contribution separately from launch and cable overhead.
+2|cadence|Direct|Read|2|256|100|||derived|Four nominal 200G lanes. Use 50 or 25 GB/s for a narrower port. Transaction overhead is approximated.
+2|teledyne|Direct|Copy|2|256|100|||derived|One 800G tester port paired with a completer. This is a stimulus path, not a deployment.
+2|microchip|Switch|Incast|5|64MiB|63|||derived|Four PCIe 5 ×16 endpoints share one ×16 host port. Encoding already removed; efficiency represents other overhead.
+2|astera|Switch|Incast|10|64MiB|128|||derived|Example 160-lane arrangement of ten PCIe 6 ×16 ports, one toward host. Raw one-way before FLIT overhead.
+2|samsung|Direct|Read|2|4KiB|28|||assumed|Local-socket result used only as a proxy for memory service. Try 15 GB/s remotely; 36 GB/s is a mixed workload.
+2|marvell--structera|Switch|Incast|9|16MiB|31.5|||derived|One ×8 Gen5-equivalent budget per modeled port. Eight readers compete for one expander, not the full switch.
+2|nvidia--gh200|Direct|Read|2|64|450|||specified|Grace to Hopper coherent path. Compare sparse reads with page-size copies; not GPU-to-GPU NVLink.
+2|apple|Direct|Copy|2|64MiB|1250|||assumed|Symmetric split of a 2.5 TB/s reference, direction undisclosed. Set bytes to the fraction actually crossing dies.
+3|nvidia--quantum-2|Switch|Reduce|32|128MiB|50|||derived|400G NDR ports. This software-ring baseline does not assume SHARP availability.
+3|nvidia--quantum-x800|Split|Exchange|144|16MiB|100|7200||derived|Two 72-host groups, equal-bandwidth uplinks assumed. The 800G XDR rate is per logical port.
+3|nvidia--connectx|Switch|Exchange|8|32MiB|100|||derived|800G adapter aggregate. Try 50 GB/s for one of two 400G rails, or less for a host bottleneck.
+3|amd--pensando-pollara|Split|Shuffle|16|2MiB|50|200||derived|400G NIC. Four equivalent uplinks per eight endpoints in this oversubscription scenario; no P4 policy simulation.
+3|amd--pensando-vulcano|Switch|Shuffle|16|2MiB|100|||derived|One 800G NIC per rank. Try 300 GB/s only if three NICs and all other resources permit it.
+3|broadcom--thor|Switch|Incast|17|8MiB|100|||derived|One 800G receiver under simultaneous senders. Chunk credits approximate admission, not UET feedback.
+3|intel--ethernet|Direct|Read|2|1MiB|12.5|||derived|One E810 100G port. Vary startup and efficiency to fit iWARP or RoCE measurements.
+3|intel--gaudi|Split|Reduce|16|64MiB|75|600||derived|Three 200G external links per accelerator, eight accelerators per group. No local pre-reduction.
+3|meta--|Split|Incast|16|4MiB|50|200||assumed|Endpoint-controlled transport on hypothetical 400G rails. Sweep trunk and window; no retransmission state machine.
+3|nvidia--spectrum|Split|Shuffle|32|2MiB|100|800||derived|SN5600 800G port scenario. Vary usable trunk capacity to represent path imbalance; no telemetry emulation.
+3|broadcom--tomahawk|Split|Exchange|128|32MiB|100|6400||derived|64 hosts per leaf at 800G, with 64 800G uplinks pooled into a directional cut.
+3|broadcom--jericho|Split|Shuffle|36|1MiB|100|1800||derived|18 × 800G client ports per side. Logical FIFO trunk does not reproduce cell arbitration.
+3|arista|Split|Shuffle|36|2MiB|100|2000||derived|18 host and 20 fabric ports at 800G per leaf. Reduce trunk by 100 GB/s per lost uplink.
+3|cisco|Switch|Incast|9|32MiB|100|||derived|Eight inputs into one 800G port. Infinite FIFO, so waiting is visible but physical packet drops are not.
+3|marvell--tera|Switch|Exchange|64|8MiB|100|||assumed|Illustrative 64-port split of 51.2 Tb/s. No trimming or congestion-control implementation.
+3|huawei|Split|Incast|80|1MiB|50|1000||derived|40 × 400G per line card. Two groups and a deliberately constrained shared trunk for a stress test.
+3|h3c|Switch|Shuffle|64|1MiB|100|||derived|S9827-64E at 800G per port. Switch to 50 GB/s for the 400G variant.
+3|hpe|Split|Exchange|32|8KiB|25|100||derived|200G ports, hypothetical Dragonfly group cut. Explore the size threshold; routing is not adaptive here.
+3|fujitsu|Torus3|Exchange|64|1MiB|6.8|||specified|One Tofu D link. A three-dimensional proxy for a six-dimensional topology; do not use the six-interface sum per hop.
+3|bull|Split|Shuffle|16|1MiB|50|400||derived|400G NICs and a hypothetical four-link 800G trunk. The BXI transport is abstracted.
+3|naver|Switch|Exchange|8|32MiB|50|||derived|Single NDR interface case. Try 200 GB/s only for balanced H100 multi-rail traffic, not as a pairwise guarantee.
+3|scaleway|Switch|Reduce|127|256MiB|400|||derived|One rank per DGX with a pooled 3.2 Tb/s budget. Local eight-GPU work excluded.
+3|aws--elastic|Switch|Reduce|16|256MiB|400|||derived|One P5 instance per rank; try 350 GB/s when 400 Gb/s of the total is reserved for IP traffic.
+3|microsoft|Switch|Exchange|16|32MiB|50|||derived|One 400G InfiniBand path per GPU. Idealized cross-host placement.
+3|oracle|Switch|Exchange|16|32MiB|25|||derived|One 200G RDMA interface. Change to 50 GB/s to explore balanced use of a pair.
+3|google-cloud--gpu|Switch|Incast|3|16MiB|25|||assumed|Two A3 High GPUs targeting one hypothetical 200G NIC. Total instance bandwidth includes other traffic.
+3|google-cloud--a5x|Split|Shuffle|16|4MiB|200|1600||derived|Eight 200G ports aggregated per GPU. Two subsets of different subblocks; adjust budgets for lost planes.
+3|google-cloud--h4d|Switch|Read|8|1MiB|25|||derived|200G Falcon service for CPU ranks. Model downstream GPU handoff separately.
+4|nvidia--spectrum|Direct|Reduce|2|256MiB|100||10|assumed|Two local aggregates on a hypothetical 800G path. No 1.9× multiplier or proprietary pacing.
+4|cisco--8223|Switch|Incast|3|100000000|100||10|derived|Two 800G senders and one 800G receiver. FIFO wait estimates contention, not drops or encryption overhead.
+4|arista|Direct|Copy|2|8GiB|50||120|derived|One amplified 400ZR channel. Up to eight qualified channels require striping to use 400 GB/s.
+4|nokia--7750|Direct|Copy|2|1GiB|100||100|derived|Planned 800G gateway ceiling. Route length and usable payload efficiency are illustrative.
+4|innolight|Direct|Exchange|2|256MiB|100||2|derived|One complete 800G module at its listed 2 km reach. Change to 50 GB/s for half the aggregate.
+4|cisco--acacia|Direct|Copy|2|8GiB|100||100|derived|Amplified 800ZR example. Try 75 GB/s for an independently qualified 600G protection mode.
+4|acacia|Direct|Copy|2|16GiB|150||80|derived|One 1.2 Tb/s metro carrier assuming enough client demand; use 100 GB/s for the 800G case.
+4|ciena--wavelogic|Direct|Copy|2|8GiB|100||2104|derived|800G route from the cited field trial, not a reach guarantee. Switch to 75 or 50 GB/s for other modes.
+4|nokia--ice|Switch|Fanout|5|1GiB|12.5||50|derived|Equal 100G spokes. The default switch also limits the source to 100G; use direct paths for four independent 100G allocations.
+4|adtran|Direct|Copy|2|4GiB|50||120|derived|One 400ZR channel in the interoperability trial. Excludes neighboring wavelengths from useful rate.
+4|ciena--6500|Direct|Copy|2|16GiB|200||470|derived|1.6 Tb/s single wavelength trial with multiplexed clients. Try 100 GB/s if only one 800G client is active.
+4|nokia--1830|Direct|Copy|2|8GiB|150||118|derived|1.2 Tb/s short trial. For the 2,019 km case also lower the rate to 100 GB/s.
+4|huawei|Direct|Copy|2|16GiB|150||240|derived|One 1.2 Tb/s wavelength at advertised conditions. Fiber-wide capacity is not a per-flow budget.
+4|zte|Direct|Copy|2|1000000000000|25||80|derived|One commissioned 200G path. Run ten equal transfers for a 10 TB dataset, before storage limits.
+4|fujitsu|Direct|Copy|2|16GiB|150||336|derived|1.2 Tb/s demonstration. Change to 100 GB/s for the separately reported 800G service.
+4|colt|Direct|Copy|2|32GiB|100||500|derived|Selected 800G handoff, not guaranteed access at arbitrary sites. Test 50 GB/s after a path loss.
+4|amazon|Direct|Copy|2|16GiB|12.5||2000|assumed|One hypothetical 100G customer access service. No inference of AWS backbone capacity or charges.
+4|google|Direct|Copy|2|4GiB|1.25||300|derived|One 10 Gb/s flow cap. Multiple wires and redundant attachments do not increase a single flow.
+4|ntt|Direct|Reduce|2|256MiB|12.5||100|derived|100G-class test path with assumed fiber length. Model just two site aggregates.
+4|prime|Switch|Reduce|5|10000000000|1.25||4000|assumed|Five illustrative sites, one 10 GB exchange on a 10G access network. No optimizer, local compute or convergence model.
+4|nvidia--flare|Switch|Incast|9|2000000000|1.25||500|assumed|Eight clients send 2 GB each toward a hypothetical 10G aggregator. Aggregation compute and privacy mechanisms excluded.

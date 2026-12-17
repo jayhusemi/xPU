@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Interconnects — From Silicon to Sites · xPU</title>
+<style>@@css@@</style>
+</head>
+<body>
+<header>
+  <button id="menu" aria-controls="contents" aria-expanded="false">☰ Contents</button>
+  <a class="brand" href="#cover"><b>xPU</b> <span>Engineering library</span></a>
+  <div class="spacer"></div>
+  <button id="toggle" aria-controls="lab" aria-expanded="false">Simulator</button>
+  <div id="progress"></div>
+</header>
+<div class="layout">
+<nav id="contents" aria-label="Book contents">
+  <div class="cap">Contents</div>
+  <input id="search" type="search" placeholder="Find a topic or product" aria-label="Search the book">
+  <div id="matches" aria-live="polite"></div>
+  <div id="toc">@@nav@@</div>
+</nav>
+<main>
+  <div id="cover">
+    <div class="cap">Interactive edition &nbsp; / &nbsp; 16 Dec 2026</div>
+    <h1>AI Interconnects</h1>
+    <div class="subtitle">From silicon to sites</div>
+    <svg viewBox="0 0 640 105" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+      <defs>
+        <g id="tile" fill="currentColor"><rect width="9" height="9" x="-4.5" y="-4.5" rx="1"/></g>
+        <g id="line"><path d="M0 0H90"/><use href="#tile"/><use href="#tile" x="30"/><use href="#tile" x="60"/><use href="#tile" x="90"/></g>
+        <g id="rack"><rect width="34" height="62" rx="3"/><path d="M7 10h20m-20 10h20m-20 10h20m-20 10h20m-20 10h20"/></g>
+      </defs>
+      <g transform="translate(8 8)"><path d="M0 0v90m30 0V0m30 0v90m30 0V0"/><use href="#line"/><use href="#line" y="30"/><use href="#line" y="60"/><use href="#line" y="90"/></g>
+      <path d="M98 38H135L168 20H240M98 68H135L168 86H240M135 38L168 86M135 68L168 20M168 20L240 86M168 86L240 20M240 20L320 53L240 86"/>
+      <g fill="currentColor"><circle cx="168" cy="20" r="7"/><circle cx="240" cy="20" r="7"/><circle cx="168" cy="86" r="7"/><circle cx="240" cy="86" r="7"/></g>
+      <path d="M320 53L365 20L415 53L365 86ZM320 53H415M365 20V86"/>
+      <use href="#tile" x="320" y="53"/><use href="#tile" x="415" y="53"/><use href="#tile" x="365" y="20"/><use href="#tile" x="365" y="86"/>
+      <path d="M415 53H466M500 47C540 -35 557 126 598 47M500 59C540 -23 557 138 598 59"/>
+      <use href="#rack" x="466" y="22"/><use href="#rack" x="598" y="22"/>
+    </svg>
+    <p>Four industry volumes, @@count@@ product and family reports, and a C++ modeling plan. Follow a transfer from an on-chip memory bank to another data center.</p>
+    <p class="intro">Choose <strong>Open model</strong> in any report to try its scenario. Change the workload, topology or timing assumptions, then run the embedded C++ engine. The models are estimates, not device benchmarks.</p>
+    <button class="primary" id="start">Explore the simulator →</button>
+    <noscript>Enable JavaScript and WebAssembly to simulate. All six chapters are readable without them.</noscript>
+  </div>
+  <article>@@text@@</article>
+  <footer><a href="#cover">↑ Back to cover</a></footer>
+</main>
+<aside id="lab" aria-label="Interconnect simulator" hidden>
+  <div class="lab-head">
+    <div class="cap">Simulation lab</div>
+    <button id="jump" hidden title="Show simulation results"></button>
+    <button id="close" aria-label="Close simulator">✕</button>
+  </div>
+  <label>Product or system<select id="product"></select></label>
+  <div class="line"><a href="#cover" id="report">Read report ↗</a><button id="reset">Restore preset</button></div>
+  <div class="scope"><strong id="basis"></strong> <span id="scope"></span>
+    <div>Other inputs are scenario assumptions unless noted. Edits are hypothetical.</div>
+  </div>
+  <form id="model">
+    <fieldset>
+      <legend>Build the model</legend>
+      <div class="pair">
+        <label>Workload<select name="work"></select></label>
+        <label>Topology<select name="graph"></select></label>
+        <label>Endpoints<input name="n" type="number" min="2" max="384" required></label>
+        <label>One way · GB/s<input name="rate" type="number" min="0.001" max="1000000" step="any" required></label>
+      </div>
+      <label id="trunk">Shared trunk · GB/s per direction<input name="trunk" type="number" min="0.001" max="1000000" step="any" required></label>
+      <label>Payload <span id="sizeHint"></span>
+        <span class="size"><input name="amount" type="number" min="0.0000000001" step="any" required><select name="unit" aria-label="Payload unit"><option>B</option><option>KiB</option><option>MiB</option><option>GiB</option></select></span>
+      </label>
+      <p id="routeHint"></p>
+    </fieldset>
+    <details id="advanced">
+      <summary>Timing &amp; chunks <span id="timingHint"></span></summary>
+      <div class="pair">
+        <label>Launch / round · ns<input name="launch" type="number" min="0" max="1000000000" step="any" required></label>
+        <label>Delay / hop · ns<input name="delay" type="number" min="0" max="1000000000" step="any" required></label>
+        <label>Fiber path · km<input name="km" type="number" min="0" max="50000" step="any" required></label>
+        <label>Payload efficiency · %<input name="efficiency" type="number" min="1" max="100" step="any" required></label>
+        <label>Chunks / message<input name="chunks" type="number" min="1" max="32" required></label>
+        <label>In flight / message<input name="window" type="number" min="1" max="32" required></label>
+      </div>
+      <p>Up to 32 chunks. The window counts outstanding chunks, not bytes. Use the full window to disable credit stalls.</p>
+    </details>
+    <div class="pair actions">
+      <button type="submit" value="functional">Functional</button>
+      <button type="submit" value="timed" class="primary">Run timed →</button>
+    </div>
+  </form>
+  <div id="status" role="status"></div>
+  <section id="results" hidden>
+    <div id="headline"></div>
+    <dl id="metrics"></dl>
+    <div class="line"><button id="pin">Pin for comparison</button><button id="save">Save run · JSON</button></div>
+  </section>
+  <div id="compare" hidden><strong>Pinned run</strong><p></p><button id="clear">Clear comparison</button></div>
+  <details class="method">
+    <summary>What the model computes</summary>
+    <p><b>Rate evidence.</b> Specified means directly quoted at the stated boundary. Derived means converted or divided from the linked report’s figures. Assumed means an illustrative rate or a proxy for a different boundary. No preset is a calibrated system model. The default efficiency, launch time, hop delay, chunking and traffic pattern are modeling choices.</p>
+    <p><b>Functional.</b> Builds a round-based message schedule and routes it over directed resources. Checks payload totals, uses one integer per shard for ring reduction and verifies broadcast replication. Not a byte-level protocol emulator.</p>
+    <p><b>Timed.</b> Replays that schedule with deterministic FIFO link queues. Each chunk occupies its link for bytes ÷ (GB/s × efficiency) ns. It advances after serialization plus hop delay. Different links overlap. Ties favor lower chunk number, then lower sender order. One startup per round; rounds synchronize.</p>
+    <p>Fiber adds 5 µs/km once per message path, including every logical transfer in a collective. Chunk credits return after a reverse propagation delay with no ACK serialization. Queue wait includes the sender’s own backlog. The lower bound sums the largest resource or isolated path constraint per round, including startup.</p>
+    <p>Payload counts logical sends, not unique tensor bytes. Byte-hops count payload at every directed resource. Aggregate throughput sums all logical sends divided by elapsed time and may exceed one link. Busiest means highest cumulative serialization time; ties show one resource.</p>
+    <p>Idealized routes and unbounded queues. No switch offload, detailed coherence, optical qualification, adaptive congestion control, packet loss, numerical training or compute time. Changing topology may describe a system that cannot be purchased. See each report for hardware limits.</p>
+    <p>Limits: 2–384 endpoints, 1–10¹² whole bytes, 5 million timed chunk-hop events per run. Each ring-reduction shard needs at least one byte.</p>
+  </details>
+  <button id="batch">Run all @@count@@ presets · save JSON</button>
+  <div id="batchStatus" role="status"></div>
+</aside>
+</div>
+<script type="application/json" id="profiles">@@models@@</script>
+<script type="application/octet-stream" id="binary">@@wasm@@</script>
+<script>@@js@@</script>
+</body>
+</html>
