@@ -1,0 +1,26 @@
+{
+  "name": "cpp-fieldnotes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "test": "npm run build && node verify.js && node test-reader.js"
+  },
+  "dependencies": {
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/lang-cpp": "6.0.3",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.3",
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/source-serif-4": "5.3.2",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@lezer/highlight": "1.2.5",
+    "@live-codes/clang-wasm": "0.3.0",
+    "esbuild": "0.28.2",
+    "lucide": "1.91.0"
+  },
+  "devDependencies": {
+    "jsdom": "31.3.0"
+  }
+}

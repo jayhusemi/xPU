@@ -1,0 +1,34 @@
+[
+  {
+    "vendor": "EeroQ", "product": "Wonder Lake", "tech": "surface", "status": "Research", "year": "2026",
+    "what": "A chip made with a standard semiconductor process moves packets of electrons over liquid helium. Its 128 transport channels link storage and sensing regions.",
+    "pro": "Selectable channels allow motion in two dimensions without a separate control wire for every site.",
+    "con": "The shuttling result measures charge transport, not the fidelity of a two-spin gate.",
+    "try": "Draw separate columns for arrival, preserved phase and a working gate. A detected packet earns a mark only in the first column.",
+    "source": "Selective shuttling of electrons on helium using a CMOS control platform", "url": "https://arxiv.org/abs/2511.15922"
+  },
+  {
+    "vendor": "MPQ / LMU consortium", "product": "FermiQP demonstrator", "tech": "lattice", "status": "Research", "year": "n.d.", "academic": true,
+    "what": "The team is developing a processor using lithium-6 atoms in an optical lattice. The design combines direct simulation of interacting particles with digital gates based on controlled collisions.",
+    "pro": "The atoms naturally obey the exchange rules relevant to electrons in solids.",
+    "con": "A design target for analog atoms is not a demonstrated count of programmable digital qubits.",
+    "try": "Sketch four sites. Label a hop between neighboring sites and a collision on one site. The first models particle motion; the second can supply a gate interaction.",
+    "source": "Quantum Munich · FermiQP", "url": "https://www.quantum-munich.de/experiments/fermiqp.html"
+  },
+  {
+    "vendor": "Harvard-led research team", "product": "NaCs molecular pair", "tech": "molecule", "status": "Research", "year": "2024", "academic": true,
+    "what": "Two sodium–cesium molecules exchanged an excitation in separate optical traps. The team reported about 94% Bell-state fidelity for trials with both molecules present, and demonstrated an iSWAP operation.",
+    "pro": "Switching internal levels allows the experimenters to turn the exchange interaction on and off.",
+    "con": "Residual motion degrades coherence. Conditional fidelity is not the probability of producing a pair on every attempt.",
+    "try": "Imagine only 80 of 100 trials retain both molecules. Calculate 0.80 × 0.94 = 0.752 as a yield-weighted overlap if missing pairs contribute zero. The 80% is hypothetical.",
+    "source": "Nature · Entanglement and iSWAP gate between molecular qubits", "url": "https://www.nature.com/articles/s41586-024-08177-3"
+  },
+  {
+    "vendor": "Argonne / Notre Dame", "product": "Electron-on-neon experiment", "tech": "surface", "status": "Research", "year": "2026", "academic": true,
+    "what": "The experiment traps electrons above frozen neon and uses a resonator to control the qubit. Researchers characterized noise in this environment.",
+    "pro": "A quiet surface can help isolate the electron from electrical disturbances.",
+    "con": "A single-device noise study does not establish large arrays or high-quality gates between neighbors.",
+    "try": "List what is common with Wonder Lake (surface confinement) and what differs (solid neon versus liquid helium, noise versus transport). Neither study by itself reports a useful computation time.",
+    "source": "Argonne · A quieter world for quantum", "url": "https://www.anl.gov/article/a-quieter-world-for-quantum"
+  }
+]
