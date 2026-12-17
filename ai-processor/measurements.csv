@@ -1,0 +1,4 @@
+id,submission,system,accelerators,suite,division,benchmark,server_tokens_s,offline_tokens_s,source
+amd-mi325x,5.0-0001,QuantaGrid D74A-7U,8,MLPerf Inference v5.0,Datacenter Closed Available,LLAMA2-70B-99,30724.5,33928.1,https://docs.mlcommons.org/inference_results_v5.0/
+nvidia-h200,5.0-0060,NVIDIA H200 SXM TensorRT,8,MLPerf Inference v5.0,Datacenter Closed Available,LLAMA2-70B-99,33071.5,34988.2,https://docs.mlcommons.org/inference_results_v5.0/
+nvidia-b200,5.0-0056,NVIDIA DGX B200 SXM TensorRT,8,MLPerf Inference v5.0,Datacenter Closed Available,LLAMA2-70B-99,98443.3,98858.0,https://docs.mlcommons.org/inference_results_v5.0/

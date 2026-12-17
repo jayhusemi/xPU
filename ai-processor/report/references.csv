@@ -1,0 +1,209 @@
+id,ref,title,url
+google-tpu-8i-max,1,Google: Introducing TPU 8tx and TPU 8i Max,https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/tpu-8i-max-and-8tx/
+google-tpu-8i-max,2,Google Cloud: TPU portfolio and availability,https://cloud.google.com/tpu
+google-tpu-8i-max,3,Google Cloud: November 2026 infrastructure roundup,https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month
+google-tpu-8i-max,4,Futurum: TPU 8i Max package and Axion host,https://futurumgroup.com/insights/google-puts-arm-based-axion-under-tpu-8i-max-as-inference-tpu-volume-exceeds-training/
+google-tpu-8tx,1,Google: Introducing TPU 8tx and TPU 8i Max,https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/tpu-8i-max-and-8tx/
+google-tpu-8tx,2,Google Cloud: TPU portfolio and availability,https://cloud.google.com/tpu
+google-tpu-8tx,3,Futurum: TPU 8tx and 8i Max launch details,https://futurumgroup.com/insights/google-adds-tpu-8tx-and-8i-max-as-tpu-customers-approach-100/
+google-tpu-8i,1,"Google Cloud: Inside the eighth-generation TPU, comparison table",https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive
+google-tpu-8i,2,Google Cloud: TPU versions and software,https://cloud.google.com/tpu
+google-tpu-8t,1,"Google Cloud: Inside the eighth-generation TPU, comparison table",https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive
+google-tpu-8t,2,Google Cloud: TPU portfolio and availability,https://cloud.google.com/tpu
+google-tpu-8t,3,Google Cloud Next 2026: AI infrastructure,https://cloud.google.com/blog/products/compute/ai-infrastructure-at-next26
+google-tpu7x,1,Cloud TPU release notes,https://docs.cloud.google.com/tpu/docs/release-notes
+google-tpu7x,2,Google: TPU7x architecture and per-chip specification table,https://docs.cloud.google.com/tpu/docs/tpu7x
+google-v6e,1,Cloud TPU release notes,https://docs.cloud.google.com/tpu/docs/release-notes
+google-v6e,2,Google: TPU v6e architecture,https://docs.cloud.google.com/tpu/docs/v6e
+google-v6e,3,Google Compute: Understand TPUs,https://docs.cloud.google.com/docs/compute-area/tpus
+microsoft-maia-200,1,"Microsoft: Maia 200, the AI accelerator built for inference",https://blogs.microsoft.com/blog/2026/01/26/maia-200-the-ai-accelerator-built-for-inference/
+microsoft-maia-200,2,Microsoft Azure: Deep dive into the Maia 200 architecture,https://techcommunity.microsoft.com/blog/azureinfrastructureblog/deep-dive-into-the-maia-200-architecture/4489312
+meta-mtia-300,1,Meta: Four MTIA chips in two years,https://ai.meta.com/blog/meta-mtia-scale-ai-chips-for-billions/
+meta-mtia-300,2,Meta Engineering: MTIA 300 communication offload,https://engineering.fb.com/2026/08/24/networking-traffic/mtia-300-meta-training-chip-built-in-nics/
+meta-mtia-300,3,Tom's Hardware: MTIA specification table,https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference
+meta-mtia-400,1,Meta: Four MTIA chips in two years,https://ai.meta.com/blog/meta-mtia-scale-ai-chips-for-billions/
+meta-mtia-400,2,Tom's Hardware: MTIA specification table,https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference
+meta-mtia-400,3,Meta Engineering: KernelEvolve and hardware heterogeneity,https://engineering.fb.com/2026/04/02/developer-tools/kernelevolve-how-metas-ranking-engineer-agent-optimizes-ai-infrastructure/
+meta-mtia-450,1,Meta: Four MTIA chips in two years,https://ai.meta.com/blog/meta-mtia-scale-ai-chips-for-billions/
+meta-mtia-450,2,Tom's Hardware: MTIA specification table,https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference
+meta-mtia-500,1,Meta: Four MTIA chips in two years,https://ai.meta.com/blog/meta-mtia-scale-ai-chips-for-billions/
+meta-mtia-500,2,Tom's Hardware: MTIA specification table,https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference
+aws-trainium4,1,AWS: Physical AI at re:Invent 2026 recap,https://aws.amazon.com/blogs/physical-ai/physical-ai-at-aws-reinvent-2026-the-recap/
+aws-trainium4,2,AWS: Trainium family comparison,https://aws.amazon.com/ai/machine-learning/trainium/
+aws-trainium3sr,1,AWS: Physical AI at re:Invent 2026 recap,https://aws.amazon.com/blogs/physical-ai/physical-ai-at-aws-reinvent-2026-the-recap/
+aws-trainium3sr,2,AWS: Trainium and SRAM-based inference,https://aws.amazon.com/ai/machine-learning/trainium/
+aws-trainium3,1,AWS: Trn3 UltraServers general availability,https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-ec2-trn3-ultraservers/
+aws-trainium3,2,AWS Neuron: Trainium3 architecture and comparison tables,https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium3.html
+aws-trainium3,3,AWS: EC2 Trn3 UltraServers,https://aws.amazon.com/ec2/instance-types/trn3/
+aws-trainium2,1,AWS: Trn2 instances generally available,https://aws.amazon.com/about-aws/whats-new/2024/12/amazon-ec2-trn2-instances-available/
+aws-trainium2,2,AWS Neuron: Trainium2 architecture,https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium2.html
+aws-trainium2,3,AWS Neuron: Trainium2 versus Trainium3,https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium3.html
+aws-inferentia2,1,AWS: Inf2 general availability,https://aws.amazon.com/about-aws/whats-new/2023/04/amazon-ec2-inf2-instances-generative-ai-generally-available/
+aws-inferentia2,2,AWS Neuron: Inferentia2 device architecture,https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/inferentia2.html
+aws-inferentia2,3,NKI: Trainium and Inferentia2 architecture,https://awsdocs-neuron.readthedocs-hosted.com/en/latest/nki/guides/architecture/trainium_inferentia2_arch.html
+nvidia-rubin,1,NVIDIA HGX: individual Rubin GPU specifications and footnotes,https://www.nvidia.com/en-us/data-center/hgx/
+nvidia-rubin,2,NVIDIA: Inside Rubin GPU architecture,https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/
+nvidia-b300,1,"NVIDIA HGX: B300 and B200 table, footnote 2",https://www.nvidia.com/en-us/data-center/hgx/
+nvidia-b300,2,NVIDIA: Inside Blackwell Ultra,https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era/
+nvidia-b300,3,NVIDIA HGX AI Factory: GPU configuration,https://docs.nvidia.com/reference-architectures/hgx-ai-factory/components
+nvidia-b200,1,NVIDIA HGX: B200 platform and dense conversion footnote,https://www.nvidia.com/en-us/data-center/hgx/
+nvidia-b200,2,"NVIDIA reference architecture: H100, H200 and B200",https://docs.nvidia.com/reference-architectures/hgx-ai-factory-h100-h200-b200/components
+nvidia-b200,3,"NVIDIA: MLPerf Inference v5.0, Table 1",https://developer.nvidia.com/blog/nvidia-blackwell-delivers-massive-performance-leaps-in-mlperf-inference-v5-0/
+nvidia-h200,1,NVIDIA: H200 SXM specifications and sparsity note,https://www.nvidia.com/en-us/data-center/h200/
+nvidia-h200,2,"NVIDIA: MLPerf Inference v5.0, Table 1",https://developer.nvidia.com/blog/nvidia-blackwell-delivers-massive-performance-leaps-in-mlperf-inference-v5-0/
+nvidia-h200,3,NVIDIA: Hopper architecture and structural sparsity,https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/
+nvidia-h100,1,NVIDIA: Hopper architecture in depth,https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/
+nvidia-h100,2,NVIDIA: H100 SXM specifications,https://www.nvidia.com/en-us/data-center/h100/
+nvidia-h100,3,NVIDIA Nemotron sizing calculator: dense denominator,https://docs.nvidia.com/nemotron/latest/train-models/sizing-calculator.html
+amd-mi455x,1,AMD Instinct MI455X specifications,https://www.amd.com/en/products/accelerators/instinct/mi400/mi455x.html
+amd-mi455x,2,AMD MI400 software and platform overview,https://www.amd.com/en/products/accelerators/instinct/mi400.html
+amd-mi455x,3,AMD Helios rack architecture,https://www.amd.com/en/products/rackscale-solutions/helios.html
+amd-mi450x,1,AMD Instinct MI450X specifications,https://www.amd.com/en/products/accelerators/instinct/mi400/mi450x.html
+amd-mi450x,2,AMD: CDNA 5 architecture white paper,https://www.amd.com/content/dam/amd/en/documents/products/technologies/cdna/amd-cdna5-whitepaper.pdf
+amd-mi355x,1,AMD Instinct MI355X specifications,https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html
+amd-mi325x,1,AMD Instinct MI325X specifications,https://www.amd.com/en/products/accelerators/instinct/mi300/mi325x.html
+amd-mi325x,2,"AMD MI325X data sheet, note MI325-002",https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/product-briefs/instinct-mi325x-datasheet.pdf
+amd-mi325x,3,"MLCommons: Inference v5.0, available closed systems",https://docs.mlcommons.org/inference_results_v5.0/
+amd-mi300x,1,AMD Instinct MI300X product specifications,https://www.amd.com/en/products/accelerators/instinct/mi300/mi300x.html
+amd-mi300x,2,AMD MI300X accelerator data sheet,https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/data-sheets/amd-instinct-mi300x-data-sheet.pdf
+amd-mi300x,3,AMD CDNA 3 architecture: matrix throughput table,https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-3-white-paper.pdf
+intel-gaudi3,1,Intel: Gaudi 3 introduction,https://www.intel.com/content/www/us/en/newsroom/news/vision-2024-enterprise-ai-gaudi-3-open-systems-strategy.html
+intel-gaudi3,2,Intel Gaudi 3 325-L OAM product brief,https://www.intel.com/content/www/us/en/content-details/817487/intel-gaudi-3-ai-accelerator-325-l-oam-mezzanine-card-product-brief.html
+intel-gaudi3,3,"Intel: Introducing Gaudi 3, architecture comparison",https://cdrdv2.intel.com/v1/dl/getContent/835649?fileName=introducing-intel-gaudi-3-ai-accelerator-ebook.pdf
+tenstorrent-blackhole-p150a,1,Tenstorrent launches Blackhole developer products at Dev Day,https://tenstorrent.com/en/newsroom/tenstorrent-launches-blackhole-developer-products-at-tenstorrent-dev-day
+tenstorrent-blackhole-p150a,2,Tenstorrent: Blackhole specifications and requirements,https://docs.tenstorrent.com/aibs/blackhole/specifications.html
+tenstorrent-blackhole-p150a,3,Tenstorrent system firmware 19.5.0: p150 Tensix core count,https://docs.tenstorrent.com/tt-system-firmware/release/release-notes-19.5.html
+tenstorrent-blackhole-p150a,4,Building with Tenstorrent software,https://docs.tenstorrent.com/getting-started/tt-software-stack.html
+cerebras-wse-3,1,Cerebras announces its third-generation Wafer Scale Engine,https://www.cerebras.ai/press-release/cerebras-announces-third-generation-wafer-scale-engine
+cerebras-wse-3,2,Cerebras: Supercharge your HPC research with the Cerebras SDK,https://www.cerebras.ai/blog/supercharge-your-hpc-research-with-the-cerebras-sdk
+cerebras-wse-3,3,Cerebras CS-3 specifications,https://www.cerebras.ai/cs3
+cerebras-wse-3,4,Cerebras CS-3 architecture and MemoryX configurations,https://www.cerebras.ai/blog/cerebras-cs3
+groq-groqchip-lpu,1,Groq: Real-time AI inference demand accelerates on GroqCloud,https://groq.com/newsroom/demand-for-real-time-ai-inference-from-groq-accelerates-week-over-week
+groq-groqchip-lpu,2,Groq: What is a Language Processing Unit?,https://groq.com/blog/the-groq-lpu-explained
+groq-groqchip-lpu,3,GroqChip Processor product brief v1.7,https://groq.humain.ai/wp-content/uploads/2024/08/GroqChip%E2%84%A2-Processor-Product-Brief-v1.7.pdf
+nvidia-groq-3-lpu,1,NVIDIA Groq 3 LPX now in full production,https://nvidianews.nvidia.com/news/nvidia-groq-3-lpx-now-in-full-production-with-world-class-speed-for-agentic-ai
+nvidia-groq-3-lpu,2,NVIDIA Groq 3 LPX: per-accelerator and rack specifications,https://www.nvidia.com/en-us/data-center/lpx/
+nvidia-groq-3-lpu,3,NVIDIA Technical Blog: Inside NVIDIA Groq 3 LPX,https://developer.nvidia.com/blog/inside-nvidia-groq-3-lpx-the-low-latency-inference-accelerator-for-the-nvidia-vera-rubin-platform/
+positron-atlas-archer,1,Positron: deployment milestones,https://www.positron.ai/about
+positron-atlas-archer,2,Positron Atlas: system specifications,https://www.positron.ai/atlas
+positron-atlas-archer,3,"Thomas Sohmers, Positron: Rapid Iteration Is All You Need, slide 10",https://staticassets.goldcast.io/public_images/organization/c6103385-f9a7-4fa8-ae8d-db0783236903/W6QRFqHJRGizHy4Ce5nn_DS2-Rapid_Iteration_is_All_You_Need_Using_FPGAs_to_Stay_a_Step_Ahead_in_AI_Hardware.pdf
+positron-atlas-archer,4,Altera: Agilex 7 M-Series production shipments and Positron deployment,https://www.altera.com/newsroom/agilex-highest-memory-bandwidth-fpga
+positron-atlas-archer,5,Positron developer portal: API documentation,https://support.positron.ai/api-documentation
+positron-asimov,1,Positron: 2026 Asimov and Titan milestones,https://www.positron.ai/about
+positron-asimov,2,Positron Asimov: planned accelerator specifications,https://www.positron.ai/asimov
+positron-asimov,3,Positron Titan: roadmap and simulation disclosure,https://www.positron.ai/titan
+sambanova-sn40l,1,SambaNova Cloud launch and SN40L API availability,https://sambanova.ai/press/worlds-fastest-ai-platform
+sambanova-sn40l,2,Prabhakar et al.: SambaNova SN40L: Scaling the AI Memory Wall with Dataflow and Composition of Experts,https://arxiv.org/html/2405.07518v2
+sambanova-sn40l,3,SambaNova: SambaStack introduction and deployment options,https://docs.sambanova.ai/docs/en/v1.0.57/sambastack/getting-started/introduction
+sambanova-sn50,1,SambaNova: Introducing the SN50 RDU,https://sambanova.ai/blog/introducing-the-sn50-rdu-purpose-built-for-agentic-inference
+sambanova-sn50,2,SambaNova: Intel GPU D-Series and SambaRack SN50 demonstration,https://sambanova.ai/blog/the-air-cooled-token-factory-intel-gpu-d-series-sambarack-sn50
+sambanova-sn50,3,SambaNova: SN50 and SN40 RDU hardware specifications,https://sambanova.ai/products/rdu-ai-chips
+sambanova-sn50,4,SambaNova at Hot Chips 2026: SN50 RDU dataflow at scale,https://sambanova.ai/blog/hot-chips-2026-dataflow-at-scale
+hailo-10h-m2-8gb,1,Hailo announces general availability of Hailo-10H,https://hailo.ai/company-overview/newsroom/news/hailo-announces-general-availability-of-hailo-10h-edge-ai-accelerator-with-generative-ai-capabilities/
+hailo-10h-m2-8gb,2,Hailo-10H M.2 AI acceleration module specifications,https://hailo.ai/products/ai-accelerators/hailo-10h-m-2-ai-acceleration-module/
+hailo-10h-m2-8gb,3,Hailo: Bringing generative AI to the edge with Hailo-10H,https://hailo.ai/blog/bringing-generative-ai-to-the-edge-llm-on-hailo-10h/
+hailo-10h-m2-8gb,4,Hailo Community: Hailo-10H LPDDR4 interface bandwidth,https://community.hailo.ai/t/what-is-the-bandwidth-between-hailo-10h-and-ddr4/18104
+d-matrix-corsair-pcie,1,d-Matrix: Corsair inference platform enters full production,https://www.d-matrix.ai/announcements/d-matrix-corsair-ai-inference-platform-enters-full-production-to-meet-customer-demand/
+d-matrix-corsair-pcie,2,"d-Matrix Corsair product brief, Table 1: single-card specifications",https://d-matrix.ai/pdf/d-Matrix-Corsair-Product-Brief-FINAL.pdf
+d-matrix-corsair-pcie,3,d-Matrix at Hot Chips 2025: CORSAIR in-memory computing chiplet architecture,https://www.d-matrix.ai/wp-content/uploads/2025/10/hc2025.dmatrix.SudeepBhoja.v01.pdf
+huawei-950pr,1,Huawei Connect 2025: Ascend roadmap and memory choices,https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech
+huawei-950pr,2,Huawei Developer community: three-year AI chip roadmap (Chinese),https://developer.huawei.com/consumer/cn/blog/topic/03205516437734033
+huawei-950dt,1,Huawei Connect 2025: SuperPoD and Ascend roadmap,https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech
+huawei-950dt,2,Huawei Connect 2025: 950DT memory and formats (Chinese),https://www.huawei.com/cn/news/2025/9/hc-xu-keynote-speech
+huawei-ascend-910,1,Huawei Developer: Ascend 910 and MindSpore launch (Chinese),https://developer.huawei.com/consumer/cn/forum/topic/41598759
+huawei-ascend-910,2,"Huawei at Hot Chips 31: DaVinci, a scalable architecture for neural network computing",https://old.hotchips.org/hc31/HC31_1.11_Huawei.Davinci.HengLiao_v4.0.pdf
+huawei-ascend-910,3,TechInsights: Huawei Ascend 910 architecture and memory,https://techinsights.com/vendor/huawei
+cambricon-mlu370-x8,1,Cambricon: MLU370-X8 training card launch and shipments (Chinese),https://cambricon.com/index.php?a=show&c=index&catid=127&id=48&m=content
+cambricon-mlu370-x8,2,Cambricon: MLU370-X8 accelerator specifications (Chinese),https://cambricon.com/index.php?a=lists&c=index&catid=406&m=content
+cambricon-mlu370-x8,3,Cambricon developer forum: MLU370 installation and device enumeration (Chinese),https://forum.cambricon.com/index.php?a=show&c=index&catid=161&id=2600&m=content
+biren-br100,1,"Biren at Hot Chips 34: BR100 GPGPU, accelerating datacenter scale AI computing",https://hc34.hotchips.org/assets/program/conference/day1/GPU%20HPC/HC2022.BirenTech.MikeHong.LingjieXu.v01.pdf
+biren-br100,2,The Next Platform: China launches the inevitable indigenous GPU,https://www.nextplatform.com/compute/2022/08/25/china-launches-the-inevitable-indigenous-gpu/1658303
+moore-threads-mtt-s4000,1,"Moore Threads: company milestones, September 2023",https://en.mthreads.com/about
+moore-threads-mtt-s4000,2,Moore Threads: MTT S4000 product specification and cooling requirements (Chinese),https://docs.mthreads.com/s4000/s4000-doc-online/product_specifications/
+moore-threads-mtt-s4000,3,Moore Threads: MTT S4000 architecture and software introduction (Chinese),https://docs.mthreads.com/s4000/s4000-doc-online/introduction/
+kunlunxin-r200,1,Kunlunxin: PaddlePaddle integration and deployed R200 systems (Chinese),https://www.kunlunxin.com/news/797.html
+kunlunxin-r200,2,Kunlunxin: R200 and R200-8F accelerator specifications (Chinese),https://www.kunlunxin.com/product/274.html
+enflame-cloudblazer-t20,1,EEFocus: Enflame second-generation launch and T20 versus T21 board specifications (Chinese),https://www.eefocus.com/article/498969.html
+enflame-cloudblazer-t20,2,"Enflame: Shanghai Stock Exchange second-round inquiry response, T20 versus I20 (Chinese)",http://static.sse.com.cn/stock/disclosure/announcement/c/202606/002175_20260602_OLNM.pdf
+enflame-cloudblazer-t20,3,AI System course: Enflame DTU architecture and training card comparison (Chinese),https://infrasys-ai.github.io/aisystem-docs/_downloads/bddb53210fd13aab068628e5a9bb9036/03SuiyuanDTU.pdf
+enflame-cloudblazer-t20,4,"EE Times China: Enflame training products, LARE and TopsRider (Chinese)",https://www.eet-china.com/news/12322.html
+metax-c500,1,MetaX: company milestones and C500 shipments (Chinese),https://www.metax-tech.com/about/about
+metax-c500,2,"MetaX: Shanghai Stock Exchange prospectus, Xiyun C-series product table (Chinese)",https://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2025-12-11/688802_20251211_82K6.pdf
+metax-c500,3,MetaX: C500 mxvs validation suite manual (Chinese),https://developer.metax-tech.com/api/client/document/preview/553/C500_mxvsManual_CN.html
+metax-c500,4,"MetaX: C500 AI training guide, MXMACA 3.8.0.x (Chinese)",https://developer.metax-tech.com/api/client/document/preview/AI%20%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91%E5%8F%82%E8%80%83/AI%E8%AE%AD%E7%BB%83%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/%E6%9B%A6%E4%BA%91C500%E7%B3%BB%E5%88%97/3.8.0.x/index.html
+iluvatar-bi-v100,1,Iluvatar CoreX: 2021 product and production milestones (Chinese),https://www.iluvatar.com/about
+iluvatar-bi-v100,2,Iluvatar CoreX: TianGai 100 BI-V100 accelerator card (Chinese),https://www.iluvatar.com/productDetails?fullCode=cpjs-yj-xlxl-tg100
+iluvatar-bi-v100,3,Iluvatar CoreX: developer documentation and software compatibility (Chinese),https://developer.iluvatar.com/docs
+horizon-journey-5,1,Horizon Robotics: BPU architecture and Journey 5 production update (Chinese),https://www.horizon.auto/news/press/224
+horizon-journey-5,2,"Horizon developer FAQ: Journey 5 dual-BPU scheduling, SRAM and INT8 (Chinese)",https://developer.horizon.auto/blog/12891
+horizon-journey-5,3,Horizon developer community: Journey 5 SoC and evaluation kit specifications (Chinese),https://developer.horizon.auto/blog/13894
+horizon-journey-5,4,Horizon: Journey 5 OpenExplorer toolchain releases (Chinese),https://developer.horizon.auto/blog/10413
+vsora-jotunn8,1,VSORA announces Jotunn8 tape-out,https://vsora.com/newsroom/press-releases/jotunn8-inference-chip-tape-out/
+vsora-jotunn8,2,OVHcloud taps VSORA's Jotunn8 inference processor,https://vsora.com/newsroom/press-releases/ovhcloud-vsora-jotunn8-inference-processor/
+vsora-jotunn8,3,VSORA: Jotunn8 inference architecture and headline specifications,https://vsora.com/
+vsora-jotunn8,4,VSORA: Jotunn8 software and system configurations,https://vsora.com/jotunn8/
+graphcore-bow-ipu,1,"Graphcore: The WoW Factor, Bow IPU launch and shipments",https://www.graphcore.ai/posts/the-wow-factor-graphcore-systems-get-huge-power-and-efficiency-boost
+graphcore-bow-ipu,2,Graphcore IPU Programmer's Guide: IPU hardware overview,https://docs.graphcore.ai/projects/ipu-programmers-guide/en/latest/about%5Fipu.html
+graphcore-bow-ipu,3,Graphcore Bow-2000 IPU-Machine datasheet: Technical specifications,https://docs.graphcore.ai/projects/bow-2000-datasheet/en/latest/product-description.html
+kalray-coolidge-2-k300,1,Kalray announces the availability of Coolidge 2,https://www.kalrayinc.com/news/kalray-announces-the-availability-of-its-new-processor-coolidge2/
+kalray-coolidge-2-k300,2,Kalray DPU products: K300 configuration,https://www.kalrayinc.com/dpu-products/
+kalray-coolidge-2-k300,3,Kalray K300 acceleration card: Specifications and AccessCore SDK,https://www.kalrayinc.com/wp-content/uploads/2026/05/PF_K300-Acceleration-Card.pdf
+axelera-metis-embedded-113m-8gb,1,Axelera AI announces Metis M.2 Max,https://axelera.ai/news/axelera-ai-boosts-llms-at-the-edge-by-2x-with-metis-m.2-max-introduction
+axelera-metis-embedded-113m-8gb,2,"Axelera Embedded 113m: Configurations, specifications and product naming",https://store.axelera.ai/products/axelera-embedded-113m
+axelera-metis-embedded-113m-8gb,3,"Axelera AI: The Metis AI Platform, a technical deep dive",https://axelera.ai/blog/the-metis-ai-platform-a-technical-deepdive
+axelera-metis-embedded-113m-8gb,4,Axelera AI: Getting started with Embedded 113m,https://docs.axelera.ai/docs/hardware/getting-started/start/embedded-113m/
+nxp-imx-8m-plus-quad-frdm,1,NXP: i.MX 8M Plus volume shipments and SoC architecture,https://www.nxp.com/company/about-nxp/smarter-world-blog/BL-I-MX-8M-PLUS-APP-PROCESSORS
+nxp-imx-8m-plus-quad-frdm,2,NXP: Getting started with FRDM-IMX8MPLUS,https://www.nxp.com/document/guide/getting-started-with-frdm-imx8mplus:GS-FRDM-IMX8MPLUS
+nxp-imx-8m-plus-quad-frdm,3,NXP: FRDM i.MX 8M Plus development board,https://www.nxp.com/design/design-center/development-boards-and-designs/FRDM-IMX8MPLUS
+nxp-imx-8m-plus-quad-frdm,4,NXP: FRDM-IMX8MPLUS board block diagram,https://www.nxp.com/assets/block-diagram/en/FRDM-IMX8MPLUS.pdf
+st-stm32n657x0h3q,1,STMicroelectronics: STM32N6 high-volume announcement,https://newsroom.st.com/media-center/press-item.html/p4665.html
+st-stm32n657x0h3q,2,STMicroelectronics: STM32N657X0 specifications and orderable parts,https://www.st.com/en/microcontrollers-microprocessors/stm32n657x0.html
+st-stm32n657x0h3q,3,ST Edge AI Core: Evaluate a model on an STM32N6 development board,https://dev.st.com/edge-ai-docs/st-edge-ai-core/4.1.0/en/docs/user-manual/core-neural-art-getting-started.html
+st-stm32n657x0h3q,4,STMicroelectronics investor FAQ: Headquarters and legal seat,https://investors.st.com/resources/faqs
+infineon-psoc-edge-e84-pse846gps2dbzc4,1,Infineon: PSE846GPS2DBZC4 product and launch details,https://www.infineon.com/part/PSE846GPS2DBZC4
+infineon-psoc-edge-e84-pse846gps2dbzc4,2,Infineon: PSOC Edge E84 architecture,https://documentation.infineon.com/psocedge/docs/eyv1750399809563
+infineon-psoc-edge-e84-pse846gps2dbzc4,3,Infineon: PSOC Edge E84 microcontrollers product brief,https://www.infineon.com/assets/row/public/documents/30/45/infineon-psoc-edge-e84-productbrief-en.pdf
+infineon-psoc-edge-e84-pse846gps2dbzc4,4,Infineon: PSOC Edge machine learning examples and profiler,https://documentation.infineon.com/psocedge/docs/wde1758280143886
+greenwaves-gap9,1,"It Is Okay To Be Uncommon: Quantizing Sound Event Detection Networks, section 3.4",https://arxiv.org/html/2404.04386v1
+greenwaves-gap9,2,"Optimizing the Deployment of Tiny Transformers on Low-Power MCUs, section 2.2.2",https://arxiv.org/html/2404.02945v1
+greenwaves-gap9,3,GreenWaves Technologies: GAP9 Neural Network Menu and SDK access,https://github.com/GreenWaves-Technologies/nn_menu_gap9
+innatera-pulsar,1,Innatera unveils Pulsar and opens developer access,https://www.innatera.com/newsroom/innatera-unveils-pulsar-the-worlds-first-mass-market-neuromorphic-microcontroller-for-the-sensor-edge/
+innatera-pulsar,2,Innatera: Spiking Neural Processor Pulsar specifications,https://www.innatera.com/product/
+innatera-pulsar,3,Innatera: Talamo software and tools,https://www.innatera.com/software-and-tools/
+xmos-xu316-1024-qf60b-c24,1,XMOS: XU316-1024-QF60B datasheet v2.0.0,https://www.xmos.com/documentation/XM-014429-PC/pdf/XU316-1024-QF60B.pdf
+xmos-xu316-1024-qf60b-c24,2,XMOS AN02037: XCORE part-number list,https://www.xmos.com/documentation/XM-015269-PC/html/doc/rst/an02037.html
+xmos-xu316-1024-qf60b-c24,3,XMOS: Low-cost neural network inferencing on the edge with xcore.ai,https://www.xmos.com/low-cost-neural-network-inferencing-on-the-edge-with-xcore-ai
+xmos-xu316-1024-qf60b-c24,4,XMOS: xcore.ai for embedded AI,https://www.xmos.com/ai
+xmos-xu316-1024-qf60b-c24,5,XMOS: Easy-to-use machine learning with xcore.ai,https://www.xmos.com/easy-to-use-machine-learning-with-xcore-ai/
+preferred-networks-mn-core-2,1,PFN: MN-Core series launch history and cloud access,https://www.preferred.jp/en/news/pr20241115
+preferred-networks-mn-core-2,2,PFN: MN-Core 2 Software Developer Manual,https://projects.preferred.jp/mn-core/assets/mncore2_dev_manual_en.pdf
+preferred-networks-mn-core-2,3,"PFN: AI chips, Devkit and emulator downloads",https://www.preferred.jp/en/business/chips
+preferred-networks-mn-core-l1000,1,PFN begins development of generative AI processor MN-Core L1000,https://www.preferred.jp/en/news/pr20241115
+preferred-networks-mn-core-l1000,2,PFN and SEMIFIVE: L2000 collaboration and revised L1000 schedule,https://www.preferred.jp/en/news/pr20261116
+renesas-rz-v2h,1,Renesas: RZ/V2H availability and evaluation tools,https://www.renesas.com/en/about/newsroom/renesas-unveils-powerful-single-chip-rzv2h-mpu-next-gen-robotics-vision-ai-and-real-time-control
+renesas-rz-v2h,2,"Renesas: RZ/V2H Group datasheet, product lineup and accelerator engines",https://www.renesas.com/en/document/dst/rzv2h-group-datasheet
+renesas-rz-v2h,3,"Renesas: DRP-AI3 quantization, pruning and heterogeneous processing",https://www.renesas.com/en/document/whp/next-generation-highly-power-efficient-ai-accelerator-drp-ai3-10x-faster-embedded-processing
+edgecortix-sakura-ii-m2-16gb,1,EdgeCortix: SAKURA-II platform launch and MERA software,https://www.edgecortix.com/en/press-releases/edgecortix-launches-sakura-ii-platform-to-power-the-next-wave-of-generative-ai-at-the-edge
+edgecortix-sakura-ii-m2-16gb,2,EdgeCortix: SAKURA-II M.2 module specifications and ordering,https://www.edgecortix.com/en/hardware
+edgecortix-sakura-ii-m2-16gb,3,EdgeCortix: SAKURA-II technical specifications,https://www.edgecortix.com/en/products/sakura
+edgecortix-sakura-ii-m2-16gb,4,EE Times: Interview with EdgeCortix CEO Sakya Dasgupta on dense BF16,https://www.eetimes.com/podcasts/edgecortix-looks-to-chiplets-for-third-gen-reconfigurable-ai-chip/
+sony-imx500,1,Sony: Intelligent vision sensors IMX500 and IMX501,https://www.sony.com/en/SonyInfo/News/Press/202005/20-037E/
+sony-imx500,2,Raspberry Pi: AI Camera model deployment guide,https://www.raspberrypi.com/documentation/accessories/ai-camera.html
+sony-imx500,3,Raspberry Pi AI Camera product brief,https://pip-assets.raspberrypi.com/categories/1044-raspberry-pi-ai-camera/documents/RP-008147-DS-1-ai-camera-product-brief.pdf
+rebellions-atom-ca12,1,Rebellions: ATOM architecture and the RBLN-CA12 card,https://rebellions.ai/atom-architecture-finding-the-sweet-spot-for-genai/
+rebellions-atom-ca12,2,"Rebellions: RBLN-CA12 server getting started guide, tables 1–3",https://rebellions.ai/wp-content/uploads/2024/11/Rebellions_Getting_Started_Guide_Template_for_AWS_IoT_Greengrass_Devices.pdf
+rebellions-atom-ca12,3,Rebellions: RBLN SDK quick start,https://docs.rbln.ai/latest/getting_started/quick_start.html
+rebellions-rebel100,1,Rebellions debuts REBEL-Quad at Hot Chips 2025,https://rebellions.ai/newsroom/rebellions-debuts-rebel-quad-at-hot-chips-2025-breaking-ais-energy-tax-with-high-performance-chiplet-innovation/
+rebellions-rebel100,2,Rebellions Engineering: Rebel100 chiplets and interconnect hierarchy,https://rebellions.ai/rebel100-chiplet-interconnects/
+rebellions-rebel100,3,Rebellions: Rebel100 specifications,https://rebellions.ai/rebellions-product/rebel100/
+rebellions-rebel100,4,Rebellions: RBLN SDK quick start,https://docs.rbln.ai/latest/getting_started/quick_start.html
+furiosaai-rngd,1,FuriosaAI: RNGD enters mass production,https://furiosa.ai/blog/rngd-enters-mass-production-the-high-performance-ai-accelerator-for-any-data-center
+furiosaai-rngd,2,"Choi et al.: FuriosaAI RNGD, a tensor contraction processor for sustainable AI computing",https://web.ist.utl.pt/nuno.lopes/pubs/tcp-micro25.pdf
+furiosaai-rngd,3,FuriosaAI Developer Center: RNGD hardware specification,https://developer.furiosa.ai/stable/en/overview/rngd.html
+furiosaai-rngd,4,FuriosaAI Developer Center: Quick start with Furiosa-LLM,https://developer.furiosa.ai/latest/en/get_started/furiosa_llm.html
+deepx-dx-m1-m2-4gb,1,DEEPX Newsroom: DX-M1 production and export milestones (Korean),https://newsroom.deepx.ai/ko/insights/deepx-30-countries-three-threads
+deepx-dx-m1-m2-4gb,2,DEEPX SDK: Raspberry Pi 5 quick manual,https://developer.deepx.ai/tech-docs/Quick-Manual/Quick_Manual_RaspberryPi5/
+deepx-dx-m1-m2-4gb,3,DEEPX: DX-M1 M.2 module technical brief,https://cdn.deepx.ai/wp-content/uploads/2026/12/01173045/DEEPX-DX-M1-M.2-Module-AI-Accelerator-E-Brochure_English.pdf
+mobilint-aries-mla100-16gb,1,Mobilint: ARIES production milestone and AWS collaboration,https://www.mobilint.com/resources/blog/mobilint-and-aws-enabling-intelligent-systems-at-the-edge
+mobilint-aries-mla100-16gb,2,Mobilint: MLA100 PCIe card specifications,https://www.mobilint.com/products/aries/mla100-pcie-card
+mobilint-aries-mla100-16gb,3,"Mobilint: ARIES driver, runtime and firmware compatibility",https://docs.mobilint.com/aries/en/latest/compatibility/

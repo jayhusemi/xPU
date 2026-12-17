@@ -1,0 +1,3 @@
+# Only needed to rebuild and validate the PDF.
+reportlab==5.1.3
+pypdf==7.4.0

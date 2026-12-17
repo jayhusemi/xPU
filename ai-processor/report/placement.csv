@@ -1,0 +1,53 @@
+id,store,capacity_bytes,working_bytes,min_stores,provisional
+cerebras-wse-3,wafer SRAM,44000000000,262144,1,False
+cerebras-wse-3,wafer SRAM,44000000000,16000000000,1,False
+groq-groqchip-lpu,chip SRAM,230000000,262144,1,False
+groq-groqchip-lpu,chip SRAM,230000000,16000000000,70,False
+nvidia-groq-3-lpu,chip SRAM,500000000,262144,1,False
+nvidia-groq-3-lpu,chip SRAM,500000000,16000000000,32,False
+graphcore-bow-ipu,IPU SRAM,900000000,262144,1,False
+graphcore-bow-ipu,IPU SRAM,900000000,16000000000,18,False
+d-matrix-corsair-pcie,card SRAM,2000000000,262144,1,False
+d-matrix-corsair-pcie,card SRAM,2000000000,16000000000,8,False
+tenstorrent-blackhole-p150a,one Tensix core,1500000,262144,1,False
+tenstorrent-blackhole-p150a,one Tensix core,1500000,16000000000,10667,False
+sony-imx500,shared camera budget,8388480,262144,1,False
+sony-imx500,shared camera budget,8388480,16000000000,1908,False
+renesas-rz-v2h,chip SRAM,6000000,262144,1,False
+renesas-rz-v2h,chip SRAM,6000000,16000000000,2667,False
+st-stm32n657x0h3q,chip SRAM,4200000,262144,1,False
+st-stm32n657x0h3q,chip SRAM,4200000,16000000000,3810,False
+greenwaves-gap9,L2,1500000,262144,1,False
+greenwaves-gap9,L2,1500000,16000000000,10667,False
+innatera-pulsar,embedded SRAM,384000,262144,1,False
+innatera-pulsar,embedded SRAM,384000,16000000000,41667,False
+xmos-xu316-1024-qf60b-c24,one tile,512000,262144,1,False
+xmos-xu316-1024-qf60b-c24,one tile,512000,16000000000,31250,False
+google-tpu-8i-max,package SRAM,768000000,262144,1,True
+google-tpu-8i-max,package SRAM,768000000,16000000000,21,True
+google-tpu-8i,vector SRAM,384000000,262144,1,True
+google-tpu-8i,vector SRAM,384000000,16000000000,42,True
+google-tpu-8t,vector SRAM,128000000,262144,1,True
+google-tpu-8t,vector SRAM,128000000,16000000000,125,True
+microsoft-maia-200,aggregate SRAM,272000000,262144,1,False
+microsoft-maia-200,aggregate SRAM,272000000,16000000000,59,False
+intel-gaudi3,chip SRAM,96000000,262144,1,False
+intel-gaudi3,chip SRAM,96000000,16000000000,167,False
+aws-trainium2,aggregate SBUF,234881024,262144,1,False
+aws-trainium2,aggregate SBUF,234881024,16000000000,69,False
+aws-trainium3,aggregate SBUF,268435456,262144,1,False
+aws-trainium3,aggregate SBUF,268435456,16000000000,60,False
+sambanova-sn40l,distributed SRAM,545259520,262144,1,False
+sambanova-sn40l,distributed SRAM,545259520,16000000000,30,False
+sambanova-sn50,distributed SRAM,432000000,262144,1,True
+sambanova-sn50,distributed SRAM,432000000,16000000000,38,True
+kalray-coolidge-2-k300,chip-local memory,40000000,262144,1,False
+kalray-coolidge-2-k300,chip-local memory,40000000,16000000000,400,False
+edgecortix-sakura-ii-m2-16gb,chip SRAM,20000000,262144,1,False
+edgecortix-sakura-ii-m2-16gb,chip SRAM,20000000,16000000000,800,False
+rebellions-atom-ca12,chip SRAM,64000000,262144,1,False
+rebellions-atom-ca12,chip SRAM,64000000,16000000000,250,False
+rebellions-rebel100,one neural core,4000000,262144,1,True
+rebellions-rebel100,one neural core,4000000,16000000000,4000,True
+furiosaai-rngd,one processing element,32000000,262144,1,False
+furiosaai-rngd,one processing element,32000000,16000000000,500,False

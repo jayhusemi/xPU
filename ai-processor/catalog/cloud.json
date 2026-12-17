@@ -1,0 +1,268 @@
+[
+  {
+    "id":"google-tpu-8i-max","vendor":"Google","chip":"TPU 8i Max","country":"USA","year":2026,
+    "status":"Introduced November 9, 2026 [1]. The Cloud catalog lists this system as coming soon [2].",
+    "role":"Long-context inference at high rack density","unit":"One dual-chip TPU 8i Max package, not a single 8i die",
+    "architecture":"Google co-packages two 8i chips, doubling compute, SRAM and HBM bandwidth relative to 8i [1]. Its November roundup cites 384 GB HBM at 17.2 TB/s alongside rack-density claims [3]. Doubling the number of dies does not mean doubling the base model's 288 GB capacity.",
+    "software":"Google describes vLLM with TorchTPU for serving [1]. Verify device enumeration, supported sharding and logical address space on the released system.",
+    "pro":"Higher bandwidth in the same rack footprint could shorten long-context KV reads.",
+    "con":"Package-wide bandwidth may not be available to a shard resident on one die.",
+    "experiment":"Time independent streams on one and both dies. Vary KV placement, then repeat with an attention reduction across dies to isolate the transfer penalty.",
+    "memory_gb":384,"bandwidth_tb_s":17.2,"bf16_tflops":null,
+    "notes":"The roundup [3] uses ambiguous per-rack wording. The model follows the package interpretation in [4], which also reports 768 MB of on-chip SRAM. Treat all three as provisional until a production device table is available.",
+    "sources":[
+      {"title":"Google: Introducing TPU 8tx and TPU 8i Max","url":"https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/tpu-8i-max-and-8tx/"},
+      {"title":"Google Cloud: TPU portfolio and availability","url":"https://cloud.google.com/tpu"},
+      {"title":"Google Cloud: November 2026 infrastructure roundup","url":"https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month"},
+      {"title":"Futurum: TPU 8i Max package and Axion host","url":"https://futurumgroup.com/insights/google-puts-arm-based-axion-under-tpu-8i-max-as-inference-tpu-volume-exceeds-training/"}
+    ]
+  },
+  {
+    "id":"google-tpu-8tx","vendor":"Google","chip":"TPU 8tx","country":"USA","year":2026,
+    "status":"Announced November 9, 2026 [1]; listed as coming soon [2].",
+    "role":"Confidential inference and smaller training jobs","unit":"One 8t-based accelerator in the 8tx system variant; no new die counted",
+    "architecture":"The system replaces the 8t host and fabric configuration with fifth-generation AMD EPYC hosts and the Boardfly network used in the inference line [1]. Hardware isolation extends to data and weights during processing. The host and collective path are therefore part of the experiment.",
+    "software":"Google Cloud TPU software is the starting point. Confirm which runtime, image and serving features are supported in the confidential environment.",
+    "pro":"Combines 8t compute with a network designed for short inference collectives.",
+    "con":"The new host and fabric prevent attributing a system latency change to the chip alone.",
+    "experiment":"Replay an identical model on matched-size 8t and 8tx slices. Separate host preparation, device execution and time waiting at reductions.",
+    "memory_gb":216,"bandwidth_tb_s":null,"bf16_tflops":null,
+    "notes":"Secondary reporting gives 216 GB HBM and 12.6 PFLOPS native FP4 for 8tx [3]. No separate bandwidth or usable-capacity measurement is assumed from 8t.",
+    "sources":[
+      {"title":"Google: Introducing TPU 8tx and TPU 8i Max","url":"https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/tpu-8i-max-and-8tx/"},
+      {"title":"Google Cloud: TPU portfolio and availability","url":"https://cloud.google.com/tpu"},
+      {"title":"Futurum: TPU 8tx and 8i Max launch details","url":"https://futurumgroup.com/insights/google-adds-tpu-8tx-and-8i-max-as-tpu-customers-approach-100/"}
+    ]
+  },
+  {
+    "id":"google-tpu-8i","vendor":"Google","chip":"TPU 8i","country":"USA","year":2026,
+    "status":"Introduced April 22, 2026 [1]; listed as coming soon by Google Cloud [2].",
+    "role":"Sampling, post-training and low-latency serving","unit":"One TPU 8i chip",
+    "architecture":"Boardfly replaces the training torus. A Collectives Acceleration Engine handles reductions alongside two TensorCores. Google specifies 384 MB of vector SRAM, 288 GB HBM at 8,601 GB/s and 10.1 PFLOPS peak FP4 [1]. A full long-context KV cache can still exceed SRAM.",
+    "software":"Google Cloud TPU with XLA-based frameworks; profile the serving runtime and collective implementation separately [1, 2].",
+    "pro":"Three times the vector SRAM of 8t gives attention kernels more space for local reuse.",
+    "con":"Peak FP4 throughput is lower than 8t's, and reduction offload cannot remove external traffic.",
+    "experiment":"Hold the model and tensor-parallel degree fixed. Sweep context and microbatch; track HBM bytes per output token and exposed reduction time.",
+    "memory_gb":288,"bandwidth_tb_s":8.601,"bf16_tflops":null,
+    "notes":"Use the architecture table's GB labels. FP4 is not a BF16 rate. Do not charge Boardfly link throughput as HBM traffic.",
+    "sources":[
+      {"title":"Google Cloud: Inside the eighth-generation TPU, comparison table","url":"https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive"},
+      {"title":"Google Cloud: TPU versions and software","url":"https://cloud.google.com/tpu"}
+    ]
+  },
+  {
+    "id":"google-tpu-8t","vendor":"Google","chip":"TPU 8t","country":"USA","year":2026,
+    "status":"Introduced April 22, 2026 [1]; listed as coming soon [2].",
+    "role":"Large-scale pretraining and embedding-heavy workloads","unit":"One TPU 8t chip",
+    "architecture":"A 3D torus connects up to 9,600 chips per superpod. The chip combines matrix units with SparseCore and a decoder engine, 128 MB vector SRAM and 216 GB HBM at 6,528 GB/s. Peak FP4 is 12.6 PFLOPS [1].",
+    "software":"Google describes Axion hosts and a JAX/Pathways training environment [1, 3]. Retain the XLA sharding plan with each trace.",
+    "pro":"Embedding-specific hardware can handle work that maps poorly to dense matrix units.",
+    "con":"Torus placement and multi-hop traffic can limit irregular all-to-all exchanges.",
+    "experiment":"Sweep embedding hotness and logical mesh dimensions. Replay the same collective sizes with contiguous and strided placement to expose routing costs.",
+    "memory_gb":216,"bandwidth_tb_s":6.528,"bf16_tflops":null,
+    "notes":"FP4 is the published peak in the comparison table; no BF16 peak is derived. Superpod figures are excluded.",
+    "sources":[
+      {"title":"Google Cloud: Inside the eighth-generation TPU, comparison table","url":"https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive"},
+      {"title":"Google Cloud: TPU portfolio and availability","url":"https://cloud.google.com/tpu"},
+      {"title":"Google Cloud Next 2026: AI infrastructure","url":"https://cloud.google.com/blog/products/compute/ai-infrastructure-at-next26"}
+    ]
+  },
+  {
+    "id":"google-tpu7x","vendor":"Google","chip":"TPU7x (Ironwood)","country":"USA","year":2026,
+    "status":"Google Cloud records general availability on March 31, 2026 [1].",
+    "role":"Production training, sampling and decode","unit":"One TPU7x chip, not a VM or pod",
+    "architecture":"Two TensorCores and four SparseCores share a package with 192 GiB of physical HBM. The chip provides 7,380 GB/s HBM bandwidth, 1,200 GB/s bidirectional ICI and 100 Gbit/s data-center networking. A pod contains 9,216 chips [2].",
+    "software":"Use JAX or PyTorch on Cloud TPU and check user-allocatable memory with tpu-info. The runtime reserves some physical HBM [2].",
+    "pro":"Enough physical memory for a nominal 140 GB BF16 weight set with headroom.",
+    "con":"Off-pod traffic faces a much narrower network than local ICI.",
+    "experiment":"Compare single-chip GEMM and HBM stream tests to a multi-slice expert exchange. Record the fraction of routed tokens crossing the pod boundary.",
+    "memory_gb":206.158430208,"bandwidth_tb_s":7.38,"bf16_tflops":2307,
+    "notes":"192 GiB converted to decimal GB. Use Google's per-chip BF16 matrix peak, not the separate 4,614 TFLOPS FP8 figure [2].",
+    "sources":[
+      {"title":"Cloud TPU release notes","url":"https://docs.cloud.google.com/tpu/docs/release-notes"},
+      {"title":"Google: TPU7x architecture and per-chip specification table","url":"https://docs.cloud.google.com/tpu/docs/tpu7x"}
+    ]
+  },
+  {
+    "id":"google-v6e","vendor":"Google","chip":"TPU v6e (Trillium)","country":"USA","year":2024,
+    "status":"Trillium reached general availability December 16, 2024 [1].",
+    "role":"Smaller training slices and inference","unit":"One v6e chip",
+    "architecture":"One TensorCore and two SparseCores share 32 GiB of physical HBM with 1,638 GB/s peak bandwidth. A 256-chip pod provides 800 GB/s of bidirectional ICI per chip [2, 3].",
+    "software":"JAX/XLA and Cloud TPU tools expose less memory than the physical total. Keep the VM and slice shape in the trace.",
+    "pro":"A compact baseline for testing sharding before moving to larger TPU pods.",
+    "con":"The 32 GiB physical budget forces partitioning of larger BF16 models.",
+    "experiment":"Increase the number of concurrent 8B sequences until the runtime allocator spills or rejects the batch. Compare the threshold with the physical-memory bound.",
+    "memory_gb":34.359738368,"bandwidth_tb_s":1.638,"bf16_tflops":918,
+    "notes":"Capacity is 32 GiB, not 32 decimal GB. Google's per-chip BF16 peak is used; sparse embedding throughput is separate.",
+    "sources":[
+      {"title":"Cloud TPU release notes","url":"https://docs.cloud.google.com/tpu/docs/release-notes"},
+      {"title":"Google: TPU v6e architecture","url":"https://docs.cloud.google.com/tpu/docs/v6e"},
+      {"title":"Google Compute: Understand TPUs","url":"https://docs.cloud.google.com/docs/compute-area/tpus"}
+    ]
+  },
+  {
+    "id":"microsoft-maia-200","vendor":"Microsoft","chip":"Maia 200","country":"USA","year":2026,
+    "status":"Microsoft introduced Maia 200 on January 26, 2026 for Azure inference [1]. This is not a retail card listing.",
+    "role":"Low-precision inference on Azure","unit":"One Maia 200 SoC and its HBM",
+    "architecture":"TSMC N3 tiles pair a tensor unit with a programmable SIMD vector processor. DMA engines stage data through tile and cluster SRAM (272 MB total) to 216 GB HBM3e at 7 TB/s. The integrated Ethernet NIC delivers 2.8 TB/s bidirectional scale-up bandwidth [2]. Microsoft reports over 5 PFLOPS FP8 at 750 W SoC TDP [1].",
+    "software":"Maia SDK supports PyTorch workflows and a Triton compiler [2]. Verify program access and exact kernel coverage before projecting migration time.",
+    "pro":"Explicit DMA and two levels of SRAM offer opportunities to overlap transfers and compute.",
+    "con":"Getting full reuse requires a schedule that fits both levels of local memory.",
+    "experiment":"Compare single- and double-buffered FP8 GEMM at several tile shapes. Measure DMA waits and include vector scaling and conversion time.",
+    "memory_gb":216,"bandwidth_tb_s":7,"bf16_tflops":null,
+    "notes":"The tensor path emphasizes FP4 and FP8. Vector support for BF16 is not a BF16 matrix peak; the TDP is not measured server power.",
+    "sources":[
+      {"title":"Microsoft: Maia 200, the AI accelerator built for inference","url":"https://blogs.microsoft.com/blog/2026/01/26/maia-200-the-ai-accelerator-built-for-inference/"},
+      {"title":"Microsoft Azure: Deep dive into the Maia 200 architecture","url":"https://techcommunity.microsoft.com/blog/azureinfrastructureblog/deep-dive-into-the-maia-200-architecture/4489312"}
+    ]
+  },
+  {
+    "id":"meta-mtia-300","vendor":"Meta","chip":"MTIA 300","country":"USA","year":2026,
+    "status":"Meta reported production use for ranking and recommendation training in March 2026 [1].",
+    "role":"Distributed recommendation training","unit":"One internal accelerator module",
+    "architecture":"A 12 x 6 processing grid is accompanied by 16 message engines. Two NIC chiplets integrate twelve 800 Gbit/s RDMA interfaces, partitioned between scale-up and scale-out. Near-memory reductions keep collectives off the main compute grid [2]. The published table transcription lists 216 GB HBM and 6.1 TB/s [3].",
+    "software":"Meta co-designed its HCCL communication library with the hardware [2]. Public architectural detail does not imply public device access.",
+    "pro":"Dedicated engines let embedding exchanges progress while the grid is computing.",
+    "con":"Traffic skew and HBM contention can still expose communication on the critical path.",
+    "experiment":"Replay a skewed embedding all-to-all alongside a dense layer. Measure isolated versus overlapping execution and the slowest rank.",
+    "memory_gb":216,"bandwidth_tb_s":6.1,"bf16_tflops":null,
+    "notes":"Memory inputs use secondary transcription [3]. The reported 0.6 PFLOPS BF16 lacks an explicit density qualification there. Do not confuse network I/O with HBM.",
+    "sources":[
+      {"title":"Meta: Four MTIA chips in two years","url":"https://ai.meta.com/blog/meta-mtia-scale-ai-chips-for-billions/"},
+      {"title":"Meta Engineering: MTIA 300 communication offload","url":"https://engineering.fb.com/2026/08/24/networking-traffic/mtia-300-meta-training-chip-built-in-nics/"},
+      {"title":"Tom's Hardware: MTIA specification table","url":"https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference"}
+    ]
+  },
+  {
+    "id":"meta-mtia-400","vendor":"Meta","chip":"MTIA 400","country":"USA","year":2026,
+    "status":"Meta reported completed lab testing in March 2026, ahead of deployment [1].",
+    "role":"Generative AI and recommendation workloads","unit":"One internal accelerator module",
+    "architecture":"MTIA 400 expands the scale-up domain to 72 accelerators and retains recommendation support [1]. The reported configuration pairs 288 GB of HBM at 9.2 TB/s with 6 PFLOPS FP8/MX8 and 12 PFLOPS MX4 [2].",
+    "software":"Meta uses architecture-specific kernel optimization across its internal fleet [3]. Treat execution plans as generation-specific.",
+    "pro":"A larger local domain can keep more expert traffic off the scale-out network.",
+    "con":"A 72-way domain does not ensure uniform peer latency or full bisection bandwidth.",
+    "experiment":"Increase expert count at constant model size and compare uniform routing with a hot expert. Measure all-to-all tail latency across placement choices.",
+    "memory_gb":288,"bandwidth_tb_s":9.2,"bf16_tflops":null,
+    "notes":"Secondary specification table [2] reports 3 BF16 PFLOPS without confirming density. Lab testing is not a generally rentable service.",
+    "sources":[
+      {"title":"Meta: Four MTIA chips in two years","url":"https://ai.meta.com/blog/meta-mtia-scale-ai-chips-for-billions/"},
+      {"title":"Tom's Hardware: MTIA specification table","url":"https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference"},
+      {"title":"Meta Engineering: KernelEvolve and hardware heterogeneity","url":"https://engineering.fb.com/2026/04/02/developer-tools/kernelevolve-how-metas-ranking-engineer-agent-optimizes-ai-infrastructure/"}
+    ]
+  },
+  {
+    "id":"meta-mtia-450","vendor":"Meta","chip":"MTIA 450","country":"USA","year":2026,
+    "status":"Roadmap published March 2026; Meta targeted mass deployment in early 2027 [1].",
+    "role":"Bandwidth-intensive generative inference","unit":"One proposed module",
+    "architecture":"Meta doubles HBM bandwidth over MTIA 400 and adds inference-specific low-precision formats [1]. The reported target is 18.4 TB/s with unchanged 288 GB capacity and a 1,400 W module envelope [2].",
+    "software":"Internal MTIA kernels will need format-specific implementations. No public deployment assumptions are made.",
+    "pro":"More bandwidth at fixed capacity targets decode that repeatedly streams weights.",
+    "con":"Doubling bandwidth does not increase the number of resident KV entries.",
+    "experiment":"Hold MTIA 400 capacity fixed, double only the memory rate and sweep the share of token time spent in HBM. Compare the resulting speedup against a compute-only change.",
+    "memory_gb":288,"bandwidth_tb_s":18.4,"bf16_tflops":null,
+    "notes":"Targets from [2], not measurements. The transcribed 3.5 PFLOPS BF16 is not independently qualified as dense.",
+    "sources":[
+      {"title":"Meta: Four MTIA chips in two years","url":"https://ai.meta.com/blog/meta-mtia-scale-ai-chips-for-billions/"},
+      {"title":"Tom's Hardware: MTIA specification table","url":"https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference"}
+    ]
+  },
+  {
+    "id":"meta-mtia-500","vendor":"Meta","chip":"MTIA 500","country":"USA","year":2026,
+    "status":"Roadmap published March 2026; mass deployment targeted for 2027 [1].",
+    "role":"Large generative inference working sets","unit":"One proposed module, lower end of capacity range",
+    "architecture":"Meta targets another 50% increase in HBM bandwidth over MTIA 450 [1]. Secondary reporting gives 27.6 TB/s, 384 to 512 GB HBM and a 1,700 W module TDP [2]. The 25x family compute comparison changes format from MX8 to MX4 [1].",
+    "software":"Meta's internal inference stack must implement the new formats. Accuracy and kernel coverage require separate checks.",
+    "pro":"More memory could reduce the number of shards needed for very long contexts.",
+    "con":"Power and cooling at module scale may constrain rack density.",
+    "experiment":"Run capacity sensitivity at 384 and 512 GB. Account for the extra collective when a configuration crosses the single-module limit.",
+    "memory_gb":384,"bandwidth_tb_s":27.6,"bf16_tflops":null,
+    "notes":"Use the lower endpoint as a scenario, not a released SKU. The reported 5 BF16 PFLOPS has no density qualification in [2].",
+    "sources":[
+      {"title":"Meta: Four MTIA chips in two years","url":"https://ai.meta.com/blog/meta-mtia-scale-ai-chips-for-billions/"},
+      {"title":"Tom's Hardware: MTIA specification table","url":"https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference"}
+    ]
+  },
+  {
+    "id":"aws-trainium4","vendor":"Amazon AWS","chip":"Trainium4","country":"USA","year":2026,
+    "status":"AWS expects UltraServer production in the second half of 2027 [1].",
+    "role":"Next-generation training and inference","unit":"One roadmap chip relative to Trainium3",
+    "architecture":"AWS targets 9x BF16, 5x MXFP8 and 10x MXFP4 compute relative to Trainium3. Memory capacity and bandwidth are targeted at 2x and 5x, respectively [2]. Different multipliers imply a change in the arithmetic intensity required to saturate each format.",
+    "software":"Neuron is the family development stack. Validate actual compiler and NKI support on released hardware.",
+    "pro":"A larger memory pool could reduce model partitioning.",
+    "con":"The BF16 compute target grows faster than bandwidth, raising reuse requirements.",
+    "experiment":"Normalize Trainium3 to one and vary compute and memory independently. At constant efficiency the BF16 ridge moves by 9/5; test that projection against released specifications.",
+    "memory_gb":null,"bandwidth_tb_s":null,"bf16_tflops":null,
+    "notes":"Only relative projections are used. Multiplying rounded marketing ratios by Trainium3 values would imply unjustified precision.",
+    "sources":[
+      {"title":"AWS: Physical AI at re:Invent 2026 recap","url":"https://aws.amazon.com/blogs/physical-ai/physical-ai-at-aws-reinvent-2026-the-recap/"},
+      {"title":"AWS: Trainium family comparison","url":"https://aws.amazon.com/ai/machine-learning/trainium/"}
+    ]
+  },
+  {
+    "id":"aws-trainium3sr","vendor":"Amazon AWS","chip":"Trainium3SR","country":"USA","year":2026,
+    "status":"Announced in the Trn3SR system at re:Invent 2026 [1].",
+    "role":"Low-latency token generation","unit":"One decode chip, excluding the companion Trainium3",
+    "architecture":"In the heterogeneous Trn3SR system, Trainium3 handles input processing and Trainium3SR generates output. Large on-chip SRAM keeps parameters near compute [1, 2]. The phase handoff introduces state traffic that does not appear in a stand-alone decode bandwidth calculation.",
+    "software":"Check model support on the AWS serving path. Service throughput includes both types of silicon, runtime and model choices.",
+    "pro":"Resident weights can avoid recurring external reads during decode.",
+    "con":"The prefill-to-decode state transfer may dominate short responses.",
+    "experiment":"Sweep input length and output length independently. Measure prefill completion, KV transfer end and the first two generated tokens to separate handoff from steady state.",
+    "memory_gb":null,"bandwidth_tb_s":null,"bf16_tflops":null,
+    "notes":"No single-chip SRAM capacity is assigned. Model-specific system tokens/s cannot be inverted into device TFLOPS.",
+    "sources":[
+      {"title":"AWS: Physical AI at re:Invent 2026 recap","url":"https://aws.amazon.com/blogs/physical-ai/physical-ai-at-aws-reinvent-2026-the-recap/"},
+      {"title":"AWS: Trainium and SRAM-based inference","url":"https://aws.amazon.com/ai/machine-learning/trainium/"}
+    ]
+  },
+  {
+    "id":"aws-trainium3","vendor":"Amazon AWS","chip":"Trainium3","country":"USA","year":2025,
+    "status":"EC2 Trn3 UltraServers became generally available December 2, 2025 [1].",
+    "role":"Training and serving dense and expert models","unit":"One Trainium3 device",
+    "architecture":"Eight NeuronCore-v4 cores supply 671 TFLOPS BF16 or 2,517 TFLOPS MXFP8/MXFP4. Sixteen dedicated collective cores manage communication. Neuron documents 144 GiB of HBM at 4.9 TB/s and 256 MiB of SBUF per device [2]. NeuronSwitch links up to 144 chips [3].",
+    "software":"AWS Neuron supports JAX and PyTorch. Use NKI for kernel scheduling and Neuron Explorer for device traces [3].",
+    "pro":"Greater bandwidth than Trainium2 benefits operations that stream data.",
+    "con":"BF16 peak barely changes from Trainium2; large gains may require a different format.",
+    "experiment":"Run identical BF16 and MXFP8 GEMM sweeps on Trn2 and Trn3. Report speedup at matched precision before testing conversion overhead and quality.",
+    "memory_gb":154.618822656,"bandwidth_tb_s":4.9,"bf16_tflops":671,
+    "notes":"Use the architecture guide's GiB and device-level non-sparse row [2], not marketing GB or the separate 2,517 sparse rate. Network figures vary by system boundary.",
+    "sources":[
+      {"title":"AWS: Trn3 UltraServers general availability","url":"https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-ec2-trn3-ultraservers/"},
+      {"title":"AWS Neuron: Trainium3 architecture and comparison tables","url":"https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium3.html"},
+      {"title":"AWS: EC2 Trn3 UltraServers","url":"https://aws.amazon.com/ec2/instance-types/trn3/"}
+    ]
+  },
+  {
+    "id":"aws-trainium2","vendor":"Amazon AWS","chip":"Trainium2","country":"USA","year":2024,
+    "status":"Trn2 instances reached general availability December 3, 2024 [1].",
+    "role":"Distributed model training and inference","unit":"One Trainium2 device",
+    "architecture":"Eight NeuronCore-v3 cores provide 667 TFLOPS BF16 and 1,299 TFLOPS FP8. AWS specifies 96 GiB HBM at 2.9 TB/s [2]. The chip has 224 MiB total scratch buffer, with physical core boundaries affecting placement [3].",
+    "software":"Use Neuron and NKI. Record the logical NeuronCore configuration because it changes how a kernel sees compute and storage.",
+    "pro":"Logical grouping gives the compiler options for fitting a partition on local resources.",
+    "con":"Per-core scratch space can limit tiling even when aggregate free space looks sufficient.",
+    "experiment":"Hold device count fixed, vary logical grouping and measure DMA overlap, spill volume and utilization of tensor engines.",
+    "memory_gb":103.079215104,"bandwidth_tb_s":2.9,"bf16_tflops":667,
+    "notes":"96 GiB converted to GB. Per-device BF16 excludes sparse throughput and multi-device aggregation.",
+    "sources":[
+      {"title":"AWS: Trn2 instances generally available","url":"https://aws.amazon.com/about-aws/whats-new/2024/12/amazon-ec2-trn2-instances-available/"},
+      {"title":"AWS Neuron: Trainium2 architecture","url":"https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium2.html"},
+      {"title":"AWS Neuron: Trainium2 versus Trainium3","url":"https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium3.html"}
+    ]
+  },
+  {
+    "id":"aws-inferentia2","vendor":"Amazon AWS","chip":"Inferentia2","country":"USA","year":2023,
+    "status":"AWS made Inf2 generally available in April 2023 [1].",
+    "role":"Dedicated EC2 inference","unit":"One Inferentia2 device",
+    "architecture":"Two NeuronCore-v2 cores share a device with two HBM stacks totaling 32 GiB. The architecture page reports 190 TFLOPS BF16 at device scope [2]. DMA transfers stage HBM data in scratch buffers for the tensor and vector engines [3].",
+    "software":"Compile with AWS Neuron for Inf2. NKI exposes explicit tiling and scratchpad management [3].",
+    "pro":"A useful two-core test case for explicit DMA and partitioning.",
+    "con":"Large resident models require multiple devices and communication.",
+    "experiment":"Measure sustained bandwidth for contiguous versus strided transfers from 1 KiB to 1 MiB. Check the asymptote against both published units.",
+    "memory_gb":34.359738368,"bandwidth_tb_s":0.82,"bf16_tflops":190,
+    "notes":"NKI [3] states 820 GB/s while [2] says 820 GiB/s (0.8805 TB/s). Use the lower decimal figure as an explicit scenario. Use the device compute row rather than extrapolating one engine.",
+    "sources":[
+      {"title":"AWS: Inf2 general availability","url":"https://aws.amazon.com/about-aws/whats-new/2023/04/amazon-ec2-inf2-instances-generative-ai-generally-available/"},
+      {"title":"AWS Neuron: Inferentia2 device architecture","url":"https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/inferentia2.html"},
+      {"title":"NKI: Trainium and Inferentia2 architecture","url":"https://awsdocs-neuron.readthedocs-hosted.com/en/latest/nki/guides/architecture/trainium_inferentia2_arch.html"}
+    ]
+  }
+]

@@ -1,0 +1,183 @@
+[
+  {
+    "id":"nvidia-rubin","vendor":"NVIDIA","chip":"Rubin SXM","country":"USA","year":2026,
+    "status":"NVIDIA's 2026 HGX catalog specifies Rubin NVL8 platforms [1]. Check the OEM configuration before assuming a sustained operating point.",
+    "role":"Frontier training and high-concurrency inference","unit":"One Rubin GPU, individual GPU table",
+    "architecture":"HBM4 stacks and dedicated controllers supply up to 22 TB/s to a GPU with 288 GB [2]. Sixth-generation NVLink provides 3.6 TB/s per GPU. NVIDIA separates its 4 PFLOPS dense BF16 rate from 17.5 PFLOPS FP8/FP6 training and sparse NVFP4 inference [1].",
+    "software":"Profile CUDA kernels and NCCL collectives in the actual NVL8 or larger system. Keep mixed GPU/LPU serving runs separate.",
+    "pro":"More bandwidth than Blackwell Ultra at the same advertised GPU memory capacity.",
+    "con":"The individual GPU peak does not imply all devices in an HGX system sustain it together.",
+    "experiment":"Stream one GPU, then eight simultaneously. Log clocks and HBM throughput per GPU before adding NVLink reductions.",
+    "memory_gb":288,"bandwidth_tb_s":22,"bf16_tflops":4000,
+    "notes":"Use the individual GPU table, footnote 2 (dense). HGX lists 130 TB/s for a system configuration; do not multiply the individual 22 TB/s by eight to predict that system.",
+    "sources":[
+      {"title":"NVIDIA HGX: individual Rubin GPU specifications and footnotes","url":"https://www.nvidia.com/en-us/data-center/hgx/"},
+      {"title":"NVIDIA: Inside Rubin GPU architecture","url":"https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/"}
+    ]
+  },
+  {
+    "id":"nvidia-b300","vendor":"NVIDIA","chip":"B300 SXM","country":"USA","year":2025,
+    "status":"Blackwell Ultra described in 2025 [2]; HGX B300 listed as shipping [1].",
+    "role":"Large working sets and attention-intensive inference","unit":"One B300 SXM in HGX B300",
+    "architecture":"Blackwell Ultra raises memory capacity to 288 GB HBM3e but keeps peak bandwidth at 8 TB/s [2, 3]. Fifth-generation NVLink supplies 1.8 TB/s per GPU. HGX lists higher attention performance than B200 without increasing the platform BF16 peak [1].",
+    "software":"Use CUDA with attention kernels selected for Blackwell Ultra. Record TensorRT-LLM or framework versions and KV layout.",
+    "pro":"Additional capacity can avoid splitting a long-context batch across GPUs.",
+    "con":"At fixed traffic and identical efficiency, the HBM ceiling is unchanged from B200.",
+    "experiment":"Compare to B200 below and above 180 GB of working state. Attribute any gain to residency, attention kernels or a change in sharding.",
+    "memory_gb":288,"bandwidth_tb_s":8,"bf16_tflops":2250,
+    "notes":"Derived ideal share: HGX 36 PFLOPS sparse BF16 x 0.5 dense factor / 8 identical GPUs [1]. Not a measured per-GPU clock rate. Do not substitute GB300.",
+    "sources":[
+      {"title":"NVIDIA HGX: B300 and B200 table, footnote 2","url":"https://www.nvidia.com/en-us/data-center/hgx/"},
+      {"title":"NVIDIA: Inside Blackwell Ultra","url":"https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era/"},
+      {"title":"NVIDIA HGX AI Factory: GPU configuration","url":"https://docs.nvidia.com/reference-architectures/hgx-ai-factory/components"}
+    ]
+  },
+  {
+    "id":"nvidia-b200","vendor":"NVIDIA","chip":"B200 SXM","country":"USA","year":2025,
+    "status":"Eight-GPU systems appear in MLPerf Inference v5.0 results reported April 2025 [3]; HGX lists shipping [1].",
+    "role":"General training and inference with lower-precision options","unit":"One B200 SXM in HGX B200",
+    "architecture":"The HGX configuration has 180 GB HBM3e per GPU at up to 8 TB/s [2]. Eight GPUs share a fifth-generation NVLink switch fabric, with 1.8 TB/s per GPU [1]. The Tensor Core path supports FP4, FP8 and BF16 with different density conventions.",
+    "software":"CUDA, NCCL and TensorRT-LLM provide a reference stack. Preserve engine build flags and quantization metadata alongside results.",
+    "pro":"Higher external bandwidth and dense matrix peak than H200.",
+    "con":"A 180 GB configuration has much less space for KV growth than B300.",
+    "experiment":"Run a fixed-precision decoder, then vary only quantization. Separate effects of reduced weight traffic from changes in batch and engine selection.",
+    "memory_gb":180,"bandwidth_tb_s":8,"bf16_tflops":2250,
+    "notes":"Derived from the homogeneous eight-GPU HGX table: 36 sparse BF16 PFLOPS / 2 / 8 [1]. The benchmark in [3] is a complete server, not this modeled unit.",
+    "sources":[
+      {"title":"NVIDIA HGX: B200 platform and dense conversion footnote","url":"https://www.nvidia.com/en-us/data-center/hgx/"},
+      {"title":"NVIDIA reference architecture: H100, H200 and B200","url":"https://docs.nvidia.com/reference-architectures/hgx-ai-factory-h100-h200-b200/components"},
+      {"title":"NVIDIA: MLPerf Inference v5.0, Table 1","url":"https://developer.nvidia.com/blog/nvidia-blackwell-delivers-massive-performance-leaps-in-mlperf-inference-v5-0/"}
+    ]
+  },
+  {
+    "id":"nvidia-h200","vendor":"NVIDIA","chip":"H200 SXM","country":"USA","year":2025,
+    "status":"NVIDIA reported H200 system results in MLPerf Inference v5.0 in April 2025 [2].",
+    "role":"Memory-intensive Hopper inference and HPC","unit":"One H200 SXM, not H200 NVL",
+    "architecture":"Hopper Tensor Cores retain the H100 SXM BF16 ceiling while HBM3e raises capacity to 141 GB and bandwidth to 4.8 TB/s. NVLink is rated at 900 GB/s and the configurable SXM TDP is up to 700 W [1].",
+    "software":"CUDA and TensorRT-LLM; pin identical kernel versions and clocks when isolating memory changes from H100.",
+    "pro":"A useful controlled comparison with H100 because compute peak stays fixed.",
+    "con":"A nominal 140 GB weight set leaves only 1 GB before runtime and KV allocations.",
+    "experiment":"Sweep GEMM arithmetic intensity and compare H200/H100 speedup. The ideal streaming ratio is 4.8/3.35; at high reuse the BF16 ratio approaches one.",
+    "memory_gb":141,"bandwidth_tb_s":4.8,"bf16_tflops":989.5,
+    "notes":"Derived from 1,979 TFLOPS with 2:4 sparsity [1, 3]. Confirm the same density convention before comparing to other tables.",
+    "sources":[
+      {"title":"NVIDIA: H200 SXM specifications and sparsity note","url":"https://www.nvidia.com/en-us/data-center/h200/"},
+      {"title":"NVIDIA: MLPerf Inference v5.0, Table 1","url":"https://developer.nvidia.com/blog/nvidia-blackwell-delivers-massive-performance-leaps-in-mlperf-inference-v5-0/"},
+      {"title":"NVIDIA: Hopper architecture and structural sparsity","url":"https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/"}
+    ]
+  },
+  {
+    "id":"nvidia-h100","vendor":"NVIDIA","chip":"H100 SXM","country":"USA","year":2022,
+    "status":"Hopper architecture disclosed in 2022 [1]. The model uses the production SXM product table [2].",
+    "role":"Reference GPU for training and serving","unit":"One H100 SXM 80 GB",
+    "architecture":"Hopper pairs fourth-generation Tensor Cores with a Transformer Engine and asynchronous tensor movement [1]. The SXM configuration provides 80 GB HBM3 at 3.35 TB/s, 900 GB/s NVLink and up to 700 W configurable TDP [2].",
+    "software":"CUDA, cuBLASLt and NCCL provide a reproducible baseline. Capture clock, power cap, math mode and actual kernel selection.",
+    "pro":"A documented dense BF16 reference makes it straightforward to check model units.",
+    "con":"An uncompressed 70B model cannot reside on a single 80 GB GPU.",
+    "experiment":"First calibrate a contiguous memory stream and square BF16 GEMM. Hold those efficiencies fixed to predict a matrix-vector test, then report the residual.",
+    "memory_gb":80,"bandwidth_tb_s":3.35,"bf16_tflops":989.5,
+    "notes":"The published 1,979 includes sparsity. NVIDIA's own sizing example uses 989.5 dense BF16 TFLOPS [3]. PCIe and NVL SKUs differ.",
+    "sources":[
+      {"title":"NVIDIA: Hopper architecture in depth","url":"https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/"},
+      {"title":"NVIDIA: H100 SXM specifications","url":"https://www.nvidia.com/en-us/data-center/h100/"},
+      {"title":"NVIDIA Nemotron sizing calculator: dense denominator","url":"https://docs.nvidia.com/nemotron/latest/train-models/sizing-calculator.html"}
+    ]
+  },
+  {
+    "id":"amd-mi455x","vendor":"AMD","chip":"Instinct MI455X","country":"USA","year":2026,
+    "status":"AMD lists a July 23, 2026 launch for the Helios-oriented GPU [1].",
+    "role":"Capacity-intensive training and inference","unit":"One MI455X GPU, excluding the Helios rack",
+    "architecture":"CDNA 5 uses 256 workgroup processors with a peak 2.4 GHz engine clock. The product table lists 432 GB HBM4 at 23.3 TB/s and 5 PFLOPS BF16 versus 10.1 PFLOPS with structured sparsity [1]. Helios scales to 72 GPUs over UALink over Ethernet [3].",
+    "software":"AMD ROCm and RCCL support the Helios platform [2]. Collect separate kernel, HBM and collective traces.",
+    "pro":"Large HBM capacity can keep a larger KV cache local than the 288 GB MI450X.",
+    "con":"Extra capacity alone cannot speed up a smaller workload already resident on MI450X.",
+    "experiment":"Hold precision constant and select batches with 270, 320 and 410 GB footprints. Record when replication gives way to sharding and measure collective time.",
+    "memory_gb":432,"bandwidth_tb_s":23.3,"bf16_tflops":5000,
+    "notes":"Consistently use the rounded product-page dense rate rather than combining different precision levels from separate publications.",
+    "sources":[
+      {"title":"AMD Instinct MI455X specifications","url":"https://www.amd.com/en/products/accelerators/instinct/mi400/mi455x.html"},
+      {"title":"AMD MI400 software and platform overview","url":"https://www.amd.com/en/products/accelerators/instinct/mi400.html"},
+      {"title":"AMD Helios rack architecture","url":"https://www.amd.com/en/products/rackscale-solutions/helios.html"}
+    ]
+  },
+  {
+    "id":"amd-mi450x","vendor":"AMD","chip":"Instinct MI450X","country":"USA","year":2026,
+    "status":"AMD lists a November 12, 2026 launch [1].",
+    "role":"Rack-scale training, inference and fine-tuning","unit":"One MI450X GPU",
+    "architecture":"This CDNA 5 variant pairs 288 GB HBM4 with 23.3 TB/s peak bandwidth. AMD rates it at 5 PFLOPS of BF16 matrix throughput, separate from 10.1 PFLOPS with structured sparsity [1]. The Helios design uses a switched scale-up fabric [2].",
+    "software":"Profile HIP kernels under ROCm and record the RCCL communication plan. Check the exact supported GPU target for each library build.",
+    "pro":"Matches MI455X's published bandwidth and rounded BF16 peak on smaller resident problems.",
+    "con":"144 GB less local memory than MI455X narrows the single-GPU operating range.",
+    "experiment":"Match the MI455X model and software with a 200 GB working set. Any difference before capacity pressure indicates factors missing from a peak-only model.",
+    "memory_gb":288,"bandwidth_tb_s":23.3,"bf16_tflops":5000,
+    "notes":"Use the non-sparse BF16 row [1]. System throughput is not inferred from the rack's GPU count.",
+    "sources":[
+      {"title":"AMD Instinct MI450X specifications","url":"https://www.amd.com/en/products/accelerators/instinct/mi400/mi450x.html"},
+      {"title":"AMD: CDNA 5 architecture white paper","url":"https://www.amd.com/content/dam/amd/en/documents/products/technologies/cdna/amd-cdna5-whitepaper.pdf"}
+    ]
+  },
+  {
+    "id":"amd-mi355x","vendor":"AMD","chip":"Instinct MI355X","country":"USA","year":2025,
+    "status":"AMD lists a June 12, 2025 launch [1].",
+    "role":"High-power training and generative inference","unit":"One MI355X GPU module",
+    "architecture":"CDNA 4 pairs 288 GB HBM3E at 8 TB/s with 2.5 PFLOPS dense BF16. AMD specifies 1,400 W typical board power and distinct matrix rates with structured sparsity [1]. The matrix and vector pipelines expose different ceilings.",
+    "software":"Use ROCm with explicit matrix precision. Record kernel fusion and clock telemetry rather than projecting matrix rates onto vector operations.",
+    "pro":"Large capacity and a high BF16 rate suit batched transformer layers.",
+    "con":"A 1,400 W board rating makes rack power and cooling material constraints.",
+    "experiment":"Measure memory and compute saturation under several permitted power caps. Compare energy per completed batch using wall power and synchronized timing.",
+    "memory_gb":288,"bandwidth_tb_s":8,"bf16_tflops":2500,
+    "notes":"The 5 PFLOPS structured-sparse BF16 rating is excluded. Typical board power is not measured energy.",
+    "sources":[{"title":"AMD Instinct MI355X specifications","url":"https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html"}]
+  },
+  {
+    "id":"amd-mi325x","vendor":"AMD","chip":"Instinct MI325X","country":"USA","year":2024,
+    "status":"AMD lists an October 10, 2024 launch [1]. MLCommons later published an eight-GPU QuantaGrid submission [3].",
+    "role":"Capacity-focused CDNA 3 inference and training","unit":"One MI325X accelerator",
+    "architecture":"MI325X pairs 256 GB of HBM3E at 6 TB/s with a 256 MB last-level Infinity Cache [2]. Its 1,307.4 TFLOPS theoretical BF16 rate matches MI300X, while external bandwidth and capacity increase [1, 2].",
+    "software":"Use a pinned ROCm build. The public MLPerf system provides a software and workload reference, not a bare-device calibration.",
+    "pro":"More space than MI300X to keep concurrent KV caches local.",
+    "con":"A compute-bound BF16 kernel sees no higher published matrix ceiling than MI300X.",
+    "experiment":"Use the same kernel binary where compatible. Sweep reuse across the cache boundary, then measure the effect of additional KV headroom on concurrent sessions.",
+    "memory_gb":256,"bandwidth_tb_s":6,"bf16_tflops":1307.4,
+    "notes":"Use AMD data sheet note MI325-002 for the theoretical BF16 rate [2]. MLPerf entry 5.0-0001 includes eight accelerators and host software [3].",
+    "sources":[
+      {"title":"AMD Instinct MI325X specifications","url":"https://www.amd.com/en/products/accelerators/instinct/mi300/mi325x.html"},
+      {"title":"AMD MI325X data sheet, note MI325-002","url":"https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/product-briefs/instinct-mi325x-datasheet.pdf"},
+      {"title":"MLCommons: Inference v5.0, available closed systems","url":"https://docs.mlcommons.org/inference_results_v5.0/"}
+    ]
+  },
+  {
+    "id":"amd-mi300x","vendor":"AMD","chip":"Instinct MI300X","country":"USA","year":2023,
+    "status":"AMD records a December 2023 launch [1].",
+    "role":"Large-memory GPU inference and training","unit":"One MI300X accelerator",
+    "architecture":"The CDNA 3 chiplet design exposes 304 compute units and 1,216 matrix cores [2]. It combines 192 GB HBM3 and 5.3 TB/s peak bandwidth with a dense BF16 matrix peak of 1,307.4 TFLOPS [1, 3].",
+    "software":"Use HIP and ROCm matrix libraries; capture device topology and RCCL versions for multi-GPU runs.",
+    "pro":"Can hold a nominal 70B BF16 weight set without tensor parallelism.",
+    "con":"The same capacity does not remove bandwidth pressure during low-batch decode.",
+    "experiment":"Compare a single-device 70B decode with a two-device split at matched context. Identify where communication erases the reduction in local bytes.",
+    "memory_gb":192,"bandwidth_tb_s":5.3,"bf16_tflops":1307.4,
+    "notes":"The CDNA 3 white paper lists 1,307.4 dense versus 2,614.9 sparse TFLOPS [3]. Accelerator capacity is not host memory.",
+    "sources":[
+      {"title":"AMD Instinct MI300X product specifications","url":"https://www.amd.com/en/products/accelerators/instinct/mi300/mi300x.html"},
+      {"title":"AMD MI300X accelerator data sheet","url":"https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/data-sheets/amd-instinct-mi300x-data-sheet.pdf"},
+      {"title":"AMD CDNA 3 architecture: matrix throughput table","url":"https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-3-white-paper.pdf"}
+    ]
+  },
+  {
+    "id":"intel-gaudi3","vendor":"Intel","chip":"Gaudi 3 (325-L)","country":"USA","year":2024,
+    "status":"Intel introduced Gaudi 3 in April 2024 [1]. Scope is the OAM model [2], not the later PCIe card.",
+    "role":"Ethernet-connected training and inference","unit":"One Gaudi 3 OAM accelerator",
+    "architecture":"Eight matrix multiplication engines work alongside 64 programmable tensor processor cores. Intel lists 96 MB on-die SRAM, 128 GB HBM2e at 3.7 TB/s and 1,835 TFLOPS for BF16 MME operations [3]. Integrated Ethernet supports multi-accelerator communication [1].",
+    "software":"Use the Intel Gaudi software stack and PyTorch integration. Check graph compilation, fallback operators and warm-up separately.",
+    "pro":"Dedicated programmable cores can execute non-matrix work alongside the matrix engines.",
+    "con":"The high matrix-to-bandwidth ratio requires strong data reuse to approach the peak.",
+    "experiment":"Compare isolated matrix throughput with fused activation and normalization. Track tensor-core work, HBM traffic and synchronization between the two engine types.",
+    "memory_gb":128,"bandwidth_tb_s":3.7,"bf16_tflops":1835,
+    "notes":"The native MME BF16 figure is used as a matrix ceiling [3], not a TPC rate. Intel also lists 1,835 for FP8; no automatic doubling is assumed.",
+    "sources":[
+      {"title":"Intel: Gaudi 3 introduction","url":"https://www.intel.com/content/www/us/en/newsroom/news/vision-2024-enterprise-ai-gaudi-3-open-systems-strategy.html"},
+      {"title":"Intel Gaudi 3 325-L OAM product brief","url":"https://www.intel.com/content/www/us/en/content-details/817487/intel-gaudi-3-ai-accelerator-325-l-oam-mezzanine-card-product-brief.html"},
+      {"title":"Intel: Introducing Gaudi 3, architecture comparison","url":"https://cdrdv2.intel.com/v1/dl/getContent/835649?fileName=introducing-intel-gaudi-3-ai-accelerator-ebook.pdf"}
+    ]
+  }
+]
